@@ -416,9 +416,8 @@ $radius-xl: 1.25rem;
 
   position: relative;
   background: $surface-2;
-  border: 1px solid $border;
-  border-left: 4px solid var(--subject-color);
-  border-radius: $radius-md;
+  border: 1px solid var(--verre-bord);
+  border-radius: var(--rayon);
   padding: 1rem;
   cursor: pointer;
   min-height: 72px;
@@ -440,8 +439,22 @@ $radius-xl: 1.25rem;
 
   &:hover {
     background: $surface-3;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px $border-light;
+    border-color: color-mix(in srgb, var(--subject-color) 45%, transparent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  // Badge « Interro » (remplace l'ancienne barre violette)
+  .interro-badge {
+    display: inline-block;
+    margin-left: 0.45rem;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--rose);
+    background: rgba(255, 92, 138, 0.14);
+    vertical-align: 1px;
   }
 
   // --- Méta (heure + badge) ---
@@ -488,6 +501,20 @@ $radius-xl: 1.25rem;
     font-weight: 700;
     color: $text-primary;
     line-height: 1.25;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+
+    // Pastille couleur de matière (remplace la barre latérale)
+    &::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--subject-color);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--subject-color) 22%, transparent);
+    }
   }
 
   .slot-room,
@@ -498,6 +525,7 @@ $radius-xl: 1.25rem;
     font-size: 0.75rem;
     color: $text-muted;
     margin-top: 2px;
+    margin-left: calc(10px + 0.55rem);
 
     svg { color: var(--subject-color); opacity: 0.7; }
   }
@@ -532,7 +560,7 @@ $radius-xl: 1.25rem;
         font-weight: 500;
 
         .status-icon { color: $green; }
-        .interro-label { color: $violet; font-weight: 700; }
+        .interro-label { color: var(--rose); font-weight: 700; }
       }
 
       &.is-planned {
@@ -644,26 +672,24 @@ $radius-xl: 1.25rem;
 
   // --- Modificateurs d'état ---
   &.is-cancelled {
-    border-left-color: $red !important;
+    border-color: rgba(255, 92, 114, 0.4);
     background: linear-gradient(135deg, $red-dim, $surface-2);
     opacity: 0.85;
     filter: grayscale(0.3);
   }
 
   &.is-exam {
-    border-left-color: $amber !important;
-    border-left-width: 6px;
+    border-color: rgba(245, 184, 61, 0.45);
     background: linear-gradient(135deg, $amber-dim, $surface-2);
   }
 
   &.is-holiday-slot {
-    border-left-color: $amber !important;
+    border-color: rgba(245, 184, 61, 0.3);
     background: linear-gradient(135deg, rgba($amber, 0.08), $surface-2);
   }
 
   &.is-interro {
-    border-left-color: $violet !important;
-    background: linear-gradient(135deg, $violet-dim, $surface-2);
+    background: linear-gradient(135deg, rgba(255, 92, 138, 0.08), $surface-2);
   }
 }
 

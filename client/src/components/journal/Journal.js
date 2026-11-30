@@ -1206,6 +1206,7 @@ const JournalView = ({ sources, isArchived }) => {
                 <div className="slot-meta">
                 <span className="slot-time">
                     {slot.time_label}
+                    {isInterroSlot && !isCancelled && <span className="interro-badge">Interro</span>}
                     {isCombined && slot.school && (
                         <span className="slot-school" style={{ '--school-color': slot.school.color }}>
                             {slot.school.short_name || slot.school.name}
@@ -1247,7 +1248,6 @@ const JournalView = ({ sources, isArchived }) => {
                                 <Clock size={12} className="status-icon" />
                             )}
                             <span className="preview-text">
-                            {isInterroSlot && <span className="interro-label">Interro: </span>}
                                 {previewText}
                         </span>
                         </div>
