@@ -2,16 +2,16 @@
 @import '../../tokens';
 
 // --- Tokens de Design ---
-$teal:          #0d9488;
-$teal-light:    #14b8a6;
-$surface-0:     #0a0e17;
-$surface-1:     #111827;
-$surface-2:     #1a2235;
-$surface-3:     #232f42;
+$teal:          #2bc4a8;
+$teal-light:    #5fd6bf;
+$surface-0:     rgba(255, 255, 255, 0.03);
+$surface-1:     rgba(255, 255, 255, 0.055);
+$surface-2:     rgba(255, 255, 255, 0.085);
+$surface-3:     rgba(255, 255, 255, 0.12);
 $border:        rgba(255, 255, 255, 0.07);
-$text-primary:  #f1f5f9;
-$text-secondary:#94a3b8;
-$text-muted:    #64748b;
+$text-primary:  #f3f1ec;
+$text-secondary:rgba(243, 241, 236, 0.62);
+$text-muted:    rgba(243, 241, 236, 0.46);
 $radius-md:     8px;
 $radius-lg:     16px;
 
@@ -461,8 +461,8 @@ $radius-lg:     16px;
   margin: 0 0 1rem;
   padding: 0.6rem 0.9rem;
   border-radius: $radius-md;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  background: rgba(245, 184, 61, 0.12);
+  border: 1px solid rgba(245, 184, 61, 0.4);
   color: #fcd34d;
   font-size: 0.85rem;
 }
@@ -475,7 +475,7 @@ $radius-lg:     16px;
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--school-color, $teal);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.04em;

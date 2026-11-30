@@ -4,13 +4,13 @@
 .schedule-manager-container {
     --glass-bg: rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.08);
-    --accent-blue: #3b82f6;
-    --accent-red: #ef4444;
+    --accent-blue: #5ab0ff;
+    --accent-red: #ff5c72;
 
     background: var(--bg-dark-secondary);
     border-radius: 24px;
     padding: 2rem;
-    color: #f1f5f9;
+    color: #f3f1ec;
     min-height: 400px;
 
     .manager-header {
@@ -38,13 +38,13 @@
             }
 
             h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
-            p { margin: 0; color: #94a3b8; font-size: 0.85rem; }
+            p { margin: 0; color: rgba(243, 241, 236, 0.62); font-size: 0.85rem; }
         }
     }
 
     .add-glass-btn {
-        background: rgba(59, 130, 246, 0.15);
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        background: rgba(90, 176, 255, 0.15);
+        border: 1px solid rgba(90, 176, 255, 0.3);
         color: white;
         padding: 0.8rem 1.4rem;
         border-radius: 12px;
@@ -56,7 +56,7 @@
         &:hover {
             background: var(--accent-blue);
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(90, 176, 255, 0.3);
         }
     }
 
@@ -89,7 +89,7 @@
             font-size: 0.75rem;
             color: var(--accent-blue);
             font-weight: 800;
-            background: rgba(59, 130, 246, 0.1);
+            background: rgba(90, 176, 255, 0.1);
             padding: 4px 8px;
             border-radius: 6px;
         }
@@ -107,7 +107,7 @@
 
             .duration {
                 font-size: 0.8rem;
-                color: #64748b;
+                color: rgba(243, 241, 236, 0.46);
             }
         }
 
@@ -128,8 +128,8 @@
                 align-items: center;
                 justify-content: center;
 
-                &:hover.edit { background: rgba(59, 130, 246, 0.2); color: white; }
-                &:hover.delete { background: rgba(239, 68, 68, 0.2); color: white; }
+                &:hover.edit { background: rgba(90, 176, 255, 0.2); color: white; }
+                &:hover.delete { background: rgba(255, 92, 114, 0.2); color: white; }
             }
         }
     }
@@ -147,7 +147,7 @@
         animation: fadeIn 0.3s ease;
 
         .glass-modal {
-            background: rgba(30, 41, 59, 0.8);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--glass-border);
             padding: 2rem;
             border-radius: 24px;
@@ -159,7 +159,7 @@
 
             .input-group {
                 margin-bottom: 1.5rem;
-                label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: #94a3b8; }
+                label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; color: rgba(243, 241, 236, 0.62); }
 
                 input {
                     width: 100%;
@@ -190,7 +190,7 @@
 
                 .confirm-btn {
                     background: var(--accent-blue);
-                    color: white;
+                    color: var(--on-accent);
                 }
             }
         }
@@ -209,8 +209,8 @@
   margin-bottom: 1.25rem;
   padding: 0.85rem 1rem;
   border-radius: 0.75rem;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 184, 61, 0.1);
+  border: 1px solid rgba(245, 184, 61, 0.35);
 
   p {
     margin: 0;
@@ -222,7 +222,7 @@
 
   .detach-btn {
     padding: 0.5rem 0.9rem;
-    border: 1px solid rgba(245, 158, 11, 0.6);
+    border: 1px solid rgba(245, 184, 61, 0.6);
     border-radius: 0.5rem;
     background: transparent;
     color: #fcd34d;
@@ -230,6 +230,6 @@
     cursor: pointer;
     transition: all 0.2s ease;
 
-    &:hover { background: rgba(245, 158, 11, 0.2); }
+    &:hover { background: rgba(245, 184, 61, 0.2); }
   }
 }

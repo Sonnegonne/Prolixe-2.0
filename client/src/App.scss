@@ -5,59 +5,157 @@
 @import 'tokens';
 
 // ── 1. DESIGN TOKENS ─────────────────────────────────────────────────────────
+// DA « verre » alignée sur le hub studio-dach : fond sombre chaud, grandes
+// taches de couleur floues (corail, turquoise, ambre, rose), panneaux en verre
+// dépoli, texte crème. Les couleurs vives portent un texte foncé (--on-accent).
 :root {
-  // Surfaces (dark theme)
-  --bg-dark-blue:      #0f172a;
-  --bg-dark-secondary: #1e293b;
-  --bg-dark-tertiary:  #141414;
+  color-scheme: dark;
+
+  // Fond de page et matières du verre
+  --fond:          #101217;
+  --verre:         rgba(255, 255, 255, 0.06);
+  --verre-2:       rgba(255, 255, 255, 0.1);
+  --verre-3:       rgba(255, 255, 255, 0.14);
+  --verre-bord:    rgba(255, 255, 255, 0.13);
+  --verre-reflet:  inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --verre-ombre:   0 20px 50px -24px rgba(0, 0, 0, 0.55);
+  // Panneau posé au-dessus du contenu (modales, menus déroulants)
+  --verre-opaque:  rgba(30, 32, 40, 0.86);
+  --flou:          blur(22px) saturate(150%);
+
+  // Couleurs du hub
+  --corail:    #ff7a59;
+  --turquoise: #2bc4a8;
+  --ambre:     #f5b83d;
+  --rose:      #ff5c8a;
+  --bleu:      #5ab0ff;
+  --on-accent: #14161c;
+
+  --police:       'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-titre: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --police-mono:  'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --rayon-sm: 10px;
+  --rayon:    16px;
+  --rayon-lg: 22px;
+
+  // Surfaces (noms historiques conservés : tout le code s'y réfère)
+  --bg-dark-blue:      transparent;
+  --bg-dark-secondary: var(--verre);
+  --bg-dark-tertiary:  rgba(8, 10, 14, 0.32);
 
   // Bordures & texte
-  --border-color:    #334155;
-  --text-light:      #ffffff;
-  --text-muted:      #94a3b8;
-  --text-secondary:  #d1d5db;
-  --text-gray:       #64748b;
+  --border-color:    var(--verre-bord);
+  --text-light:      #f3f1ec;
+  --text-muted:      rgba(243, 241, 236, 0.62);
+  --text-secondary:  rgba(243, 241, 236, 0.8);
+  --text-gray:       rgba(243, 241, 236, 0.46);
 
-  // Accents principaux
-  --accent-blue:      rgba(98, 151, 241, 0.94);
-  --accent-dark-blue: rgba(65, 116, 255, 0.87);
-  --accent-cyan:      #06b6d4;
-  --accent-dark-cyan: #0891b2;
-  --accent-orange:    #f59e0b;
-  --accent-dark-orange: #d97706;
-  --accent-green:     #10b981;
-  --accent-dark-green: #059669;
+  // Accents : « blue » est historique, c'est l'accent principal (corail du hub)
+  --accent-blue:        var(--corail);
+  --accent-dark-blue:   #ff9374;
+  --accent-cyan:        var(--turquoise);
+  --accent-dark-cyan:   #4fd4bb;
+  --accent-orange:      var(--ambre);
+  --accent-dark-orange: #f8c763;
+  --accent-green:       #3ddc97;
+  --accent-dark-green:  #5fe6ac;
 
   // Couleurs état
-  --red-danger:      #ef4444;
-  --red-dark-danger: #dc2626;
-  --gray-button:     #6b7280;
-  --gray-button-hover: #4b5563;
+  --red-danger:        #ff5c72;
+  --red-dark-danger:   #ff7a8b;
+  --gray-button:       rgba(255, 255, 255, 0.1);
+  --gray-button-hover: rgba(255, 255, 255, 0.16);
 
   // Transparences
   --white-transparent-sm: rgba(255, 255, 255, 0.05);
   --white-transparent-md: rgba(255, 255, 255, 0.1);
-  --blue-transparent-sm:  rgba(59, 130, 246, 0.1);
-  --blue-transparent-md:  rgba(59, 130, 246, 0.15);
-  --blue-transparent-lg:  rgba(143, 177, 225, 0.53);
-  --red-transparent-sm:   rgba(239, 68, 68, 0.1);
+  --blue-transparent-sm:  rgba(255, 122, 89, 0.12);
+  --blue-transparent-md:  rgba(255, 122, 89, 0.2);
+  --blue-transparent-lg:  rgba(255, 122, 89, 0.35);
+  --red-transparent-sm:   rgba(255, 92, 114, 0.12);
 
-  // Thème clair (composants spécifiques)
-  --gray-light:         #f3f4f6;
-  --gray-medium:        #e5e7eb;
-  --text-dark:          #111827;
-  --text-dark-secondary: #374151;
-  --text-dark-tertiary:  #4a5568;
-  --light-border:       #e2e8f0;
-  --light-bg-secondary: #f7fafc;
-  --light-bg-tertiary:  #edf2f7;
-  --light-border-hover: #cbd5e0;
+  // Anciennes teintes « thème clair » : ramenées dans le verre
+  --gray-light:          rgba(255, 255, 255, 0.1);
+  --gray-medium:         rgba(255, 255, 255, 0.16);
+  --text-dark:           #f3f1ec;
+  --text-dark-secondary: rgba(243, 241, 236, 0.8);
+  --text-dark-tertiary:  rgba(243, 241, 236, 0.62);
+  --light-border:        var(--verre-bord);
+  --light-bg-secondary:  rgba(255, 255, 255, 0.05);
+  --light-bg-tertiary:   rgba(255, 255, 255, 0.08);
+  --light-border-hover:  rgba(255, 255, 255, 0.24);
 
-  // États / notifications (thème clair)
-  --success-light: #f0fdf4;
-  --error-light:   #fef2f2;
-  --warning-light: #fffbeb;
-  --info-light:    #eff6ff;
+  --success-light: rgba(61, 220, 151, 0.12);
+  --error-light:   rgba(255, 92, 114, 0.12);
+  --warning-light: rgba(245, 184, 61, 0.12);
+  --info-light:    rgba(90, 176, 255, 0.12);
+}
+
+html, body {
+  background: var(--fond);
+  color: var(--text-light);
+}
+
+body {
+  font-family: var(--police);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--police-titre);
+  letter-spacing: -0.015em;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+// Listes déroulantes natives : le verre n'existe pas dans les <option>
+option, optgroup {
+  background: #1e2028;
+  color: var(--text-light);
+}
+
+::selection { background: rgba(255, 122, 89, 0.35); }
+
+// Fond : grandes taches floues, fixes derrière tout (div.fond dans index.html)
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+  i:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -12vw; background: var(--corail); }
+  i:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; top: 8vh; background: var(--turquoise); opacity: 0.4; }
+  i:nth-child(3) { width: 34vw; height: 34vw; left: 22vw; bottom: -14vw; background: var(--ambre); opacity: 0.32; }
+  i:nth-child(4) { width: 26vw; height: 26vw; right: 12vw; bottom: -6vw; background: var(--rose); opacity: 0.3; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, transparent 0, rgba(16, 18, 23, 0.45) 75%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  }
+
+  @include below($bp-mobile) { i { filter: blur(50px); } }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+// Classe utilitaire : un panneau de verre dépoli
+.verre {
+  @include verre;
 }
 
 
@@ -111,7 +209,7 @@
 ::-webkit-scrollbar        { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track  { background: var(--bg-dark-blue); border-radius: 4px; }
 ::-webkit-scrollbar-thumb  { background: var(--border-color); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
 
 
 // ── 9. LAYOUT PRINCIPAL ──────────────────────────────────────────────────────
@@ -177,17 +275,19 @@
   top: 1rem;
   left: 1rem;
   z-index: 1001;
-  background: var(--accent-blue);
-  color: white;
-  border: none;
-  border-radius: 0.5rem;
+  background: var(--verre-opaque);
+  color: var(--text-light);
+  border: 1px solid var(--verre-bord);
+  backdrop-filter: var(--flou);
+  -webkit-backdrop-filter: var(--flou);
+  border-radius: 14px;
   padding: 0.5rem 0.8rem;
   font-size: 1.5rem;
   cursor: pointer;
   display: none;
   transition: all 0.3s ease;
 
-  &:hover { background: var(--accent-dark-blue); }
+  &:hover { background: var(--verre-3); }
 
   .app.menu-open & {
     left: calc(var(--sidemenu-width, 280px) + 1rem);
@@ -195,92 +295,41 @@
 }
 
 
-// ── 10. MENU LATÉRAL (styles partagés App) ───────────────────────────────────
+// ── 10. MENU LATÉRAL ─────────────────────────────────────────────────────────
+// Le style du menu vit dans navigation/SideMenu.scss ; ici, seulement ce dont
+// App a besoin avant que le menu soit chargé.
 .sidemenu {
   width: var(--sidemenu-width, 280px);
   height: 100vh;
   position: fixed;
   left: 0;
   top: 0;
-  background: var(--bg-dark-secondary);
-  border-right: 1px solid var(--border-color);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.25s ease;
   z-index: 1000;
-
-  .sidemenu-header {
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
-    background: var(--bg-dark-tertiary);
-  }
-
-  .logo            { display: flex; align-items: center; gap: 0.75rem; }
-  .logo-icon       { font-size: 1.5rem; }
-  .logo-text       { font-size: 1.25rem; font-weight: 600; color: var(--text-light); }
-
-  .sidemenu-nav    { flex: 1; padding: 1.5rem 0; }
-  .menu-list       { list-style: none; padding: 0; margin: 0; }
-  .menu-item       { margin: 0.25rem 0; }
-
-  .menu-link {
-    display: flex;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    color: #b0b0b0;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border-left: 3px solid transparent;
-
-    &:hover, &.active {
-      background: var(--blue-transparent-sm);
-      color: var(--text-light);
-      border-left-color: var(--accent-blue);
-    }
-
-    &.active {
-      background: var(--blue-transparent-md);
-      font-weight: 500;
-    }
-  }
-
-  .menu-icon  { font-size: 1.125rem; margin-right: 0.875rem; width: 20px; text-align: center; }
-  .menu-label { font-size: 0.875rem; }
-
-  .sidemenu-footer {
-    padding: 1.5rem;
-    border-top: 1px solid var(--border-color);
-    background: var(--bg-dark-tertiary);
-  }
-
-  .user-profile {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    color: var(--text-light);
-    padding: 0.75rem;
-    border-radius: 8px;
-    background: var(--white-transparent-sm);
-    border: 1px solid var(--white-transparent-md);
-    transition: all 0.3s ease;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.05);
-      transform: translateY(-1px);
-    }
-  }
-
-  .user-avatar {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-blue), var(--accent-dark-blue));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.125rem; color: var(--text-light);
-  }
-
-  .user-info { display: flex; flex-direction: column; flex: 1; }
-  .user-name { font-weight: 500; font-size: 0.875rem; color: var(--text-light); }
-  .user-role { font-size: 0.75rem; color: #9ca3af; margin-top: 0.125rem; }
 }
 
+
+// ── 10 bis. MODALES (globales) ───────────────────────────────────────────────
+// `.modal-overlay` n'était défini que dans les feuilles du Journal, chargées à
+// la demande : ouvert depuis Correction sans être passé par le Journal, le
+// voile n'était plus fixé et la modale tombait tout en bas de la page.
+// Défini ici, il existe dès le premier écran.
+.modal-overlay {
+  @include modal-overlay-base;
+}
+
+// Panneaux des modales : verre opaque au-dessus du contenu. Sélecteurs à deux
+// classes pour passer devant les fonds translucides des feuilles de module.
+.modal-overlay .modal,
+.modal-overlay .modal-card,
+.modal-overlay .modal-container,
+.modal-overlay .glass-modal,
+.glass-modal-overlay .glass-modal,
+.modal-overlay .confirm-modal {
+  @include verre-flottant;
+  border-radius: var(--rayon-lg);
+  color: var(--text-light);
+}
 
 // ── 11. TOAST CONTAINER ──────────────────────────────────────────────────────
 .toast-container {
@@ -398,4 +447,9 @@
     min-height: 0;
     min-width: 0;
   }
+}
+// Impression : ni taches de couleur ni fond sombre
+@media print {
+  .fond { display: none; }
+  html, body { background: #fff; }
 }

@@ -1,87 +1,85 @@
-/* ConfirmModal.scss - Styles spécifiques à la modale de confirmation (Thème Clair) */
+/* ConfirmModal.scss — modale de confirmation, en verre comme le reste.
+   Le voile (.modal-overlay) et le panneau sont définis dans App.scss. */
 @import '../tokens';
 
-.confirm-modal-overlay { /* Renommée pour éviter conflit avec .modal-overlay de util.scss */
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5); /* Thème clair */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-    animation: fadeIn 0.2s ease-out; /* Utilise l'animation de util.scss */
-}
-
-.confirm-modal {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    max-width: 400px;
-    width: 90%;
-    animation: scaleIn 0.2s ease-out; /* Utilise l'animation de util.scss */
+.modal-overlay .confirm-modal {
+    max-width: 420px;
+    width: 100%;
+    animation: scaleIn 0.2s ease-out;
 }
 
 .confirm-modal-header {
-    padding: 20px 20px 0;
+    padding: 1.4rem 1.5rem 0;
 }
 
 .confirm-modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text-dark);
+    font: 700 1.2rem var(--police-titre);
+    letter-spacing: -0.015em;
+    color: var(--text-light);
 }
 
 .confirm-modal-body {
-    padding: 20px;
-    text-align: center;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
 }
 
 .confirm-icon {
-    font-size: 48px;
-    margin-bottom: 16px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font: 700 1.2rem var(--police-titre);
+    color: var(--on-accent);
+    background: var(--bleu);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
 }
 
+.confirm-icon-danger { background: var(--red-danger); }
+
 .confirm-message {
-    color: #6b7280;
-    line-height: 1.6;
-    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0.55rem 0 0;
 }
 
 .confirm-modal-actions {
-    padding: 0 20px 20px;
+    padding: 0 1.5rem 1.4rem;
     display: flex;
-    gap: 12px;
+    gap: 0.6rem;
     justify-content: flex-end;
 }
 
-/* Boutons pour la modale de confirmation (thème clair) */
 .confirm-modal-actions .btn {
-    padding: 10px 20px;
+    padding: 0.6rem 1.2rem;
     border: none;
-    border-radius: 6px;
-    font-weight: 500;
+    border-radius: 999px;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background 0.2s;
 }
 
 .confirm-modal-actions .btn-secondary {
-    background: var(--gray-light);
-    color: var(--text-dark-secondary);
+    background: var(--verre-2);
+    color: var(--text-light);
+    box-shadow: inset 0 0 0 1px var(--verre-bord);
 }
 
-.confirm-modal-actions .btn-secondary:hover {
-    background: var(--gray-medium);
-}
+.confirm-modal-actions .btn-secondary:hover { background: var(--verre-3); }
 
 .confirm-modal-actions .btn-danger {
     background: var(--red-danger);
-    color: white;
+    color: var(--on-accent);
 }
 
-.confirm-modal-actions .btn-danger:hover {
-    background: var(--red-dark-danger);
+.confirm-modal-actions .btn-danger:hover { background: var(--red-dark-danger); }
+
+.confirm-modal-actions .btn-info,
+.confirm-modal-actions .btn-primary {
+    background: var(--accent-blue);
+    color: var(--on-accent);
 }

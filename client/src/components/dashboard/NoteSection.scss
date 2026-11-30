@@ -4,24 +4,24 @@
    ========================================================================== */
 
 // ── 1. TOKENS LOCAUX ─────────────────────────────────────────────────────────
-$surface-1: #111827;
-$surface-2: #1a2235;
-$surface-3: #232f42;
+$surface-1: rgba(255, 255, 255, 0.055);
+$surface-2: rgba(255, 255, 255, 0.085);
+$surface-3: rgba(255, 255, 255, 0.12);
 $border:    rgba(255, 255, 255, 0.07);
-$teal:      #0d9488;
-$teal-light: #14b8a6;
-$text-primary:   #f1f5f9;
-$text-secondary: #94a3b8;
-$text-muted:     #64748b;
+$teal:      #2bc4a8;
+$teal-light: #5fd6bf;
+$text-primary:   #f3f1ec;
+$text-secondary: rgba(243, 241, 236, 0.62);
+$text-muted:     rgba(243, 241, 236, 0.46);
 $radius-xl: 1rem;
 $radius-md: 0.625rem;
 $transition: all 0.2s ease;
 
 // Couleurs par état de note
-$color-todo:     #f59e0b;
-$color-cap:      #10b981;
+$color-todo:     #f5b83d;
+$color-cap:      #3ddc97;
 $color-conseil:  #16a2f9;
-$color-parents:  #ef4444;
+$color-parents:  #ff5c72;
 $color-autre:    #6b7280;
 
 // Mixin input commun
@@ -151,7 +151,7 @@ $color-autre:    #6b7280;
 .add-note-btn {
   align-self: flex-end;
   background: $teal;
-  color: #fff;
+  color: var(--on-accent);
   border: none;
   border-radius: $radius-md;
   padding: 0.6rem 1.5rem;
@@ -188,7 +188,7 @@ $color-autre:    #6b7280;
     font-size: 0.9rem;
     transition: $transition;
 
-    &.save-btn   { background: $teal; color: white; &:hover { background: $teal-light; } }
+    &.save-btn   { background: $teal; color: var(--on-accent); &:hover { background: $teal-light; } }
     &.cancel-btn { background: rgba(255, 255, 255, 0.05); color: $text-muted; &:hover { background: rgba(255, 255, 255, 0.1); } }
   }
 }
@@ -300,11 +300,11 @@ $color-autre:    #6b7280;
   align-items: center;
   transition: $transition;
 
-  &:hover { background: var(--accent-blue); color: white; }
+  &:hover { background: var(--accent-blue); color: var(--on-accent); }
 }
 
 .delete-note-btn {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(255, 92, 114, 0.1);
   border: none;
   color: $color-parents;
   padding: 6px;

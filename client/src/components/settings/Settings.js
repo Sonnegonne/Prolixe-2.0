@@ -55,7 +55,7 @@ const Settings = () => {
             id: 'admin',
             title: 'Administration',
             tabs: [
-                { id: 'holidays', label: 'Calendrier', icon: '📅' }
+                { id: 'holidays', label: 'Calendrier', sigle: 'Ca', couleur: 'var(--ambre)' }
             ]
         });
     }
@@ -64,14 +64,14 @@ const Settings = () => {
         id: 'user',
         title: 'Ma Classe',
         tabs: [
-            { id: 'schools', label: 'Écoles', icon: '🏛️' },
-            { id: 'journals', label: 'Journaux', icon: '📚' },
-            { id: 'schedule', label: 'Heures de cours', icon: '⏰' },
-            { id: 'subjects', label: 'Matières', icon: '📖' },
-            { id: 'classes', label: 'Classes', icon: '🏫' },
-            { id: 'horaire', label: 'Horaire', icon: '🗓️' },
-            { id: 'students', label: 'Élèves', icon: '👥' },
-            { id: 'attributions', label: 'Attributions', icon: '💼' }
+            { id: 'schools', label: 'Écoles', sigle: 'Éc', couleur: 'var(--corail)' },
+            { id: 'journals', label: 'Journaux', sigle: 'Jx', couleur: 'var(--turquoise)' },
+            { id: 'schedule', label: 'Heures de cours', sigle: 'Hc', couleur: 'var(--ambre)' },
+            { id: 'subjects', label: 'Matières', sigle: 'Ma', couleur: 'var(--rose)' },
+            { id: 'classes', label: 'Classes', sigle: 'Cl', couleur: 'var(--bleu)' },
+            { id: 'horaire', label: 'Horaire', sigle: 'Ho', couleur: 'var(--ambre)' },
+            { id: 'students', label: 'Élèves', sigle: 'Él', couleur: 'var(--turquoise)' },
+            { id: 'attributions', label: 'Attributions', sigle: 'At', couleur: 'var(--corail)' }
         ]
     });
 
@@ -132,8 +132,9 @@ const Settings = () => {
                                             key={tab.id}
                                             className={`settings-tab ${activeTab === tab.id ? 'active' : ''}`}
                                             onClick={() => handleTabChange(tab.id)}
+                                            style={{ '--g': tab.couleur }}
                                         >
-                                            <span className="tab-icon">{tab.icon}</span>
+                                            <span className="tab-icon" aria-hidden="true">{tab.sigle}</span>
                                             <span className="tab-label">{tab.label}</span>
                                         </button>
                                     ))}

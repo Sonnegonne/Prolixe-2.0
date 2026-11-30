@@ -14,7 +14,9 @@
     padding: 1rem;
     font-size: 1rem;
     border: 1px solid var(--border-color, #ddd);
-    border-radius: 8px;
+    border-radius: var(--rayon);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
     resize: vertical;
     box-shadow: 0 2px 4px var(--shadow-light, rgba(0,0,0,0.1));
     transition: all 0.3s ease;
@@ -47,13 +49,13 @@
       flex: 1;
       border: 2px solid var(--border-color, #ddd);
       border-radius: 12px;
-      background-color: var(--background-light, #f8f9fa);
+      background-color: var(--verre);
       cursor: pointer;
       transition: all 0.3s ease;
 
       font-size: 1.1em;
       font-weight: 500;
-      color: var(--text-color-light, #666);
+      color: var(--text-muted);
       text-align: center;
 
       // Masque l'input radio de manière simple et propre
@@ -65,14 +67,14 @@
       .icon {
         font-size: 2.5em;
         margin-bottom: 0.5rem;
-        color: var(--text-color-primary, #333);
+        color: var(--text-light);
         transition: color 0.3s ease;
       }
 
       // Styles de l'état de survol
       &:hover {
         border-color: var(--accent-dark-blue);
-        background-color: var(--background-hover, #f0f2f5);
+        background-color: var(--verre-2);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       }
 
@@ -80,11 +82,11 @@
       &.selected {
         border-color: var(--accent-dark-blue);
         background-color: var(--accent-dark-blue);
-        color: white; // Texte en blanc
+        color: var(--on-accent); // Texte en blanc
         box-shadow: 0 4px 12px rgba(63, 81, 181, 0.25);
 
         .icon {
-          color: white; // Icône en blanc
+          color: var(--on-accent);
         }
       }
     }
@@ -92,7 +94,7 @@
 
   .document-generator__error {
     background-color: var(--red-danger);
-    color: white;
+    color: var(--on-accent);
     padding: 0.75rem 1rem;
     border-radius: 8px;
     font-weight: bold;
@@ -103,7 +105,7 @@
   .document-generator__button {
     padding: 12px 25px;
     font-size: 1.1em;
-    color: #fff;
+    color: var(--on-accent);
     background-color: var(--accent-blue);
     border: none;
     border-radius: 50px;
@@ -117,7 +119,7 @@
     }
 
     &:disabled {
-      background-color: #ccc;
+      background-color: var(--verre-2);
       cursor: not-allowed;
       transform: none;
       box-shadow: none;

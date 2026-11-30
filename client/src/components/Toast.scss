@@ -1,13 +1,12 @@
-/* Toast.scss - Styles spécifiques aux notifications Toast (Thème Clair) */
+/* Toast.scss — notifications, en verre dépoli */
 @import '../tokens';
 
 .toast {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    @include verre-flottant;
+    border-radius: 14px;
     padding: 16px 20px;
     display: flex;
     align-items: center;
@@ -16,27 +15,13 @@
     min-width: 300px;
     animation: slideInRight 0.3s ease-out; /* Utilise l'animation de util.scss */
     border-left: 4px solid;
+    color: var(--text-light);
 }
 
-.toast-success {
-    border-left-color: var(--accent-green);
-    background: var(--success-light);
-}
-
-.toast-error {
-    border-left-color: var(--red-danger);
-    background: var(--error-light);
-}
-
-.toast-warning {
-    border-left-color: var(--accent-orange);
-    background: var(--warning-light);
-}
-
-.toast-info {
-    border-left-color: var(--accent-blue);
-    background: var(--info-light);
-}
+.toast-success { border-left-color: var(--accent-green); }
+.toast-error   { border-left-color: var(--red-danger); }
+.toast-warning { border-left-color: var(--accent-orange); }
+.toast-info    { border-left-color: var(--bleu); }
 
 .toast-icon {
     font-size: 18px;
@@ -45,7 +30,7 @@
 
 .toast-message {
     flex: 1;
-    color: var(--text-dark-secondary);
+    color: var(--text-light);
     font-weight: 500;
 }
 
@@ -54,7 +39,7 @@
     border: none;
     font-size: 20px;
     cursor: pointer;
-    color: #9ca3af;
+    color: rgba(243, 241, 236, 0.58);
     padding: 0;
     width: 24px;
     height: 24px;

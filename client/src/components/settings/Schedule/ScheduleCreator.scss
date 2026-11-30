@@ -1,10 +1,10 @@
 .schedule-creator-glass {
-  --glass-bg: rgba(15, 23, 42, 0.75);
+  --glass-bg: rgba(14, 16, 21, 0.75);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-blur: blur(16px);
-  --accent: #3b82f6;
-  --success: #10b981;
-  --danger: #ef4444;
+  --accent: #5ab0ff;
+  --success: #3ddc97;
+  --danger: #ff5c72;
   --text: #f1f5f9;
   --text-dim: #94a3b8;
 
@@ -75,7 +75,7 @@
     outline: none;
     font-size: 0.9rem;
     &:focus { border-color: var(--accent); background: rgba(0,0,0,0.4); }
-    option { background: #0f172a; color: white; }
+    option { background: rgba(255, 255, 255, 0.03); color: white; }
   }
 
   .glass-btn {
@@ -86,7 +86,7 @@
 
     &.primary { background: var(--accent); }
     &.success { background: var(--success); }
-    &.danger-text { color: var(--danger); &:hover { background: rgba(239, 68, 68, 0.15); } }
+    &.danger-text { color: var(--danger); &:hover { background: rgba(255, 92, 114, 0.15); } }
     &.circle { padding: 0; width: 38px; height: 38px; justify-content: center; border-radius: 50%; }
     &.secondary { background: rgba(255,255,255,0.1); }
 
@@ -97,7 +97,7 @@
   .validity-badge {
     display: flex; align-items: center; gap: 8px;
     padding: 6px 12px; border-radius: 20px;
-    background: rgba(59, 130, 246, 0.1);
+    background: rgba(90, 176, 255, 0.1);
     color: var(--accent); font-size: 0.85rem;
   }
 
@@ -174,7 +174,7 @@
   }
 
   .glass-modal {
-    background: #1e293b; border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glass-border);
     padding: 2rem; border-radius: 20px; width: 100%; max-width: 450px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 
@@ -223,8 +223,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  background: rgba(61, 220, 151, 0.1);
+  color: #3ddc97;
   border: none;
   padding: 4px 8px;
   border-radius: 4px;
@@ -233,15 +233,15 @@
   transition: all 0.2s;
 
   &:hover {
-    background: #10b981;
-    color: white;
+    background: #3ddc97;
+    color: var(--on-accent);
   }
 }
 
 .edit-meta-btn {
   background: rgba(255, 255, 255, 0.1);
   border: none;
-  color: #94a3b8;
+  color: rgba(243, 241, 236, 0.62);
   padding: 4px;
   border-radius: 4px;
   cursor: pointer;
@@ -268,9 +268,9 @@
 }
 
 .btn-danger {
-  background: rgba(239, 68, 68, 0.1) !important;
-  color: #ef4444 !important;
-  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  background: rgba(255, 92, 114, 0.1) !important;
+  color: #ff5c72 !important;
+  border: 1px solid rgba(255, 92, 114, 0.2) !important;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -281,28 +281,28 @@
   transition: 0.2s;
 
   &:hover {
-    background: #ef4444 !important;
-    color: white !important;
+    background: #ff5c72 !important;
+    color: var(--on-accent) !important;
   }
 }
 
 .btn-secondary {
-  background: #334155;
+  background: rgba(255, 255, 255, 0.13);
   color: white;
   border: none;
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
   &:hover {
-    background: #475569;
+    background: rgba(255, 255, 255, 0.2);
   }
 }
 
 .btn-clear-slot {
   border-radius: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(239, 68, 68, 0.1); // Fond rouge très léger
-  color: #ef4444; // Couleur de l'icône X (rouge danger)
+  background: rgba(255, 92, 114, 0.1); // Fond rouge très léger
+  color: #ff5c72; // Couleur de l'icône X (rouge danger)
   display: flex;
   align-items: center;
   justify-content: center;
@@ -311,10 +311,10 @@
   z-index: 10;
 
   &:hover {
-    background: #ef4444;
-    color: white;
+    background: #ff5c72;
+    color: var(--on-accent);
     transform: scale(1.1);
-    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 10px rgba(255, 92, 114, 0.4);
   }
 }
 

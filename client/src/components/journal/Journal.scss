@@ -7,31 +7,31 @@
 
 
 // ── 1. DESIGN TOKENS LOCAUX ──────────────────────────────────────────────────
-$teal:        #0d9488;
-$teal-light:  #14b8a6;
-$teal-dim:    rgba(13, 148, 136, 0.15);
-$teal-glow:   rgba(13, 148, 136, 0.35);
-$cyan:        #22d3ee;
-$cyan-dim:    rgba(34, 211, 238, 0.12);
-$red:         #ef4444;
-$red-dim:     rgba(239, 68, 68, 0.12);
-$amber:       #f59e0b;
-$amber-dim:   rgba(245, 158, 11, 0.12);
+$teal:        #2bc4a8;
+$teal-light:  #5fd6bf;
+$teal-dim:    rgba(43, 196, 168, 0.15);
+$teal-glow:   rgba(43, 196, 168, 0.35);
+$cyan:        #5fd6bf;
+$cyan-dim:    rgba(95, 214, 191, 0.12);
+$red:         #ff5c72;
+$red-dim:     rgba(255, 92, 114, 0.12);
+$amber:       #f5b83d;
+$amber-dim:   rgba(245, 184, 61, 0.12);
 $violet:      #8b5cf6;
 $violet-dim:  rgba(139, 92, 246, 0.12);
-$green:       #22c55e;
+$green:       #3ddc97;
 
-$surface-0:   #0a0e17;
-$surface-1:   #111827;
-$surface-2:   #1a2235;
-$surface-3:   #232f42;
+$surface-0:   rgba(255, 255, 255, 0.03);
+$surface-1:   rgba(255, 255, 255, 0.055);
+$surface-2:   rgba(255, 255, 255, 0.085);
+$surface-3:   rgba(255, 255, 255, 0.12);
 
 $border:        rgba(255, 255, 255, 0.07);
 $border-light:  rgba(255, 255, 255, 0.12);
 
-$text-primary:   #f1f5f9;
-$text-secondary: #94a3b8;
-$text-muted:     #64748b;
+$text-primary:   #f3f1ec;
+$text-secondary: rgba(243, 241, 236, 0.62);
+$text-muted:     rgba(243, 241, 236, 0.46);
 
 $radius-sm: 0.375rem;
 $radius-md: 0.625rem;
@@ -257,7 +257,7 @@ $radius-xl: 1.25rem;
     padding: 0 1rem;
     background: $teal;
     border: none;
-    color: white;
+    color: var(--on-accent);
     font-size: 0.85rem;
     letter-spacing: 0.02em;
 
@@ -698,7 +698,7 @@ $radius-xl: 1.25rem;
       padding: 0.45rem 1rem;
       background: $teal;
       border: none;
-      color: white;
+      color: var(--on-accent);
       font-size: 0.82rem;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -949,7 +949,7 @@ $radius-xl: 1.25rem;
     padding: 0.55rem 1.25rem;
     background: $teal;
     border: none;
-    color: white;
+    color: var(--on-accent);
     font-size: 0.85rem;
 
     &:hover:not(:disabled) {
@@ -1010,7 +1010,7 @@ $radius-xl: 1.25rem;
 
   &:hover {
     background: $green;
-    color: white;
+    color: var(--on-accent);
     box-shadow: 0 2px 8px rgba($green, 0.4);
   }
 
@@ -1116,16 +1116,16 @@ select.status-select {
   justify-content: center;
   padding: 8px;
   background: transparent;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 6px;
-  color: #64748b;
+  color: rgba(243, 241, 236, 0.46);
   cursor: pointer;
   transition: all 0.2s;
 
   &:hover {
-    background-color: #f1f5f9;
-    color: #0f172a;
-    border-color: #cbd5e1;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f3f1ec;
+    border-color: rgba(255, 255, 255, 0.22);
   }
 
   &:active { transform: scale(0.95); }
@@ -1215,7 +1215,7 @@ select.status-select {
   margin-left: 0.4rem;
   padding: 1px 6px;
   border-radius: 999px;
-  background: var(--school-color, #64748b);
+  background: var(--school-color, rgba(255, 255, 255, 0.18));
   color: #fff;
   font-size: 0.6rem;
   font-weight: 700;

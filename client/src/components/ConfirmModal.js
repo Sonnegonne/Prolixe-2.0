@@ -1,5 +1,6 @@
 // client/src/components/ConfirmModal.js
 import React from 'react';
+import { createPortal } from 'react-dom';
 import './ConfirmModal.scss';
 
 const ConfirmModal = ({
@@ -20,7 +21,9 @@ const ConfirmModal = ({
         }
     };
 
-    return (
+    // Rendue dans <body> : s'ouvre toujours au milieu de l'écran, quel que soit
+    // l'endroit de la page où le composant est placé.
+    return createPortal(
         <div className="modal-overlay" onClick={handleBackdropClick}>
             <div className="confirm-modal">
                 <div className="confirm-modal-header">
@@ -28,8 +31,8 @@ const ConfirmModal = ({
                 </div>
 
                 <div className="confirm-modal-body">
-                    <div className={`confirm-icon confirm-icon-${type}`}>
-                        {type === 'danger' ? '' : 'ℹ️'}
+                    <div className={`confirm-icon confirm-icon-${type}`} aria-hidden="true">
+                        {type === 'danger' ? '!' : 'i'}
                     </div>
                     <p className="confirm-message">{message}</p>
                 </div>
@@ -49,7 +52,8 @@ const ConfirmModal = ({
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

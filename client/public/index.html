@@ -11,8 +11,13 @@
     />
 
     <!-- Couleur de la barre système : identique au fond de l'application -->
-    <meta name="theme-color" content="#0a0e17" />
+    <meta name="theme-color" content="#101217" />
     <meta name="color-scheme" content="dark" />
+
+    <!-- Polices du hub studio-dach -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" />
 
     <!-- Icônes -->
     <link rel="icon" href="%PUBLIC_URL%/prolixe.ico" sizes="any" />
@@ -27,6 +32,8 @@
   </head>
   <body>
     <noscript>Prolixe a besoin de JavaScript pour fonctionner. Merci de l'activer dans votre navigateur.</noscript>
+    <!-- Fond : taches de couleur floues derrière le verre (styles dans App.scss) -->
+    <div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div id="root"></div>
   </body>
 </html>

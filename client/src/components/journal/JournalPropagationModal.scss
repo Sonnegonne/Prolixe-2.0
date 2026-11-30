@@ -3,10 +3,10 @@
 // que les deux assistants d'import se ressemblent.
 .journal-propagation-modal {
   --glass-border: rgba(255, 255, 255, 0.1);
-  --accent: #3b82f6;
-  --warn: #f59e0b;
-  --text: #f1f5f9;
-  --text-dim: #94a3b8;
+  --accent: #5ab0ff;
+  --warn: #f5b83d;
+  --text: #f3f1ec;
+  --text-dim: rgba(243, 241, 236, 0.62);
 
   position: fixed;
   inset: 0;
@@ -26,7 +26,7 @@
     width: 100%;
     max-width: 860px;
     max-height: 90vh;
-    background: #1e293b;
+    background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -118,8 +118,8 @@
     color: var(--text);
     font-size: 0.85rem;
     &:focus { outline: none; border-color: var(--accent); }
-    option { background: #1e293b; }
-    option:disabled { color: #64748b; }
+    option { background: rgba(255, 255, 255, 0.06); }
+    option:disabled { color: rgba(243, 241, 236, 0.46); }
   }
 
   .notice {
@@ -130,14 +130,14 @@
     border-radius: 10px;
     font-size: 0.85rem;
     line-height: 1.45;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    background: rgba(90, 176, 255, 0.1);
+    border: 1px solid rgba(90, 176, 255, 0.25);
     color: #bfdbfe;
     svg { flex-shrink: 0; margin-top: 2px; }
 
     &.warn {
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.25);
+      background: rgba(245, 184, 61, 0.1);
+      border-color: rgba(245, 184, 61, 0.25);
       color: #fcd34d;
     }
   }
@@ -185,7 +185,7 @@
     color: var(--text-dim);
 
     &.warn {
-      background: rgba(245, 158, 11, 0.14);
+      background: rgba(245, 184, 61, 0.14);
       color: #fcd34d;
     }
   }
@@ -207,8 +207,8 @@
     gap: 0.3rem 0.6rem;
     padding: 0.5rem 0.75rem;
     border-radius: 9px;
-    background: rgba(16, 185, 129, 0.09);
-    border: 1px solid rgba(16, 185, 129, 0.22);
+    background: rgba(61, 220, 151, 0.09);
+    border: 1px solid rgba(61, 220, 151, 0.22);
     font-size: 0.82rem;
     span { color: var(--text-dim); }
   }
@@ -243,7 +243,7 @@
       background: var(--accent);
       border-color: transparent;
       font-weight: 600;
-      &:hover:not(:disabled) { background: #2563eb; }
+      &:hover:not(:disabled) { background: #3d9bff; }
     }
   }
 

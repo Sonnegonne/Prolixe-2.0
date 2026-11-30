@@ -2,9 +2,9 @@
 // ScheduleCreator mais reste autonome (elle est montee a la racine du modal).
 .schedule-import-modal {
   --glass-border: rgba(255, 255, 255, 0.1);
-  --accent: #3b82f6;
-  --success: #10b981;
-  --warn: #f59e0b;
+  --accent: #5ab0ff;
+  --success: #3ddc97;
+  --warn: #f5b83d;
   --text: #f1f5f9;
   --text-dim: #94a3b8;
 
@@ -26,7 +26,7 @@
     width: 100%;
     max-width: 880px;
     max-height: 90vh;
-    background: #1e293b;
+    background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -82,7 +82,7 @@
     p { margin: 0; font-size: 0.85rem; max-width: 46ch; }
     svg { color: var(--accent); }
 
-    &:hover, &.dragging { border-color: var(--accent); background: rgba(59, 130, 246, 0.07); }
+    &:hover, &.dragging { border-color: var(--accent); background: rgba(90, 176, 255, 0.07); }
     &.busy { cursor: progress; }
   }
 
@@ -93,8 +93,8 @@
     gap: 10px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    background: rgba(61, 220, 151, 0.1);
+    border: 1px solid rgba(61, 220, 151, 0.25);
     font-size: 0.9rem;
     .accent-icon { color: var(--success); flex-shrink: 0; }
   }
@@ -110,16 +110,16 @@
     svg { flex-shrink: 0; margin-top: 2px; }
 
     &.warn {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.25);
+      background: rgba(245, 184, 61, 0.1);
+      border: 1px solid rgba(245, 184, 61, 0.25);
       color: #fcd34d;
     }
 
     // Rien de bloquant : on annonce simplement ce que l'import va modifier
     // en plus de la grille (la cloture de l'horaire precedent).
     &.info {
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.25);
+      background: rgba(90, 176, 255, 0.1);
+      border: 1px solid rgba(90, 176, 255, 0.25);
       color: #bfdbfe;
     }
   }
@@ -222,9 +222,9 @@
       padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      &.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
-      &.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
-      &.new { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+      &.ok { background: rgba(61, 220, 151, 0.15); color: #6ee7b7; }
+      &.warn { background: rgba(245, 184, 61, 0.15); color: #fcd34d; }
+      &.new { background: rgba(90, 176, 255, 0.15); color: #93c5fd; }
     }
   }
 
@@ -243,7 +243,7 @@
       border: 1px solid var(--glass-border);
       cursor: pointer;
       font-size: 0.85rem;
-      &.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.1); }
+      &.active { border-color: var(--accent); background: rgba(90, 176, 255, 0.1); }
       input { accent-color: var(--accent); }
       input:disabled { cursor: not-allowed; }
     }
@@ -272,7 +272,7 @@
     font-size: 0.85rem;
     font-family: inherit;
     &:focus { border-color: var(--accent); }
-    option { background: #0f172a; color: white; }
+    option { background: rgba(255, 255, 255, 0.03); color: white; }
   }
 
   .glass-btn {

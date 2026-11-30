@@ -4,11 +4,12 @@
   @include card-base;
   max-width: 1000px; // Légèrement élargi pour accommoder les 3 colonnes de critères
   width: 95%;
-  background: var(--bg-dark-secondary);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(10px);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
   padding: 0;
   overflow: hidden;
+  animation: scaleIn 0.2s ease-out;
 
   .modal-header {
     padding: 1.5rem 2rem;
@@ -35,7 +36,8 @@
 
   .modal-body {
     padding: 2rem;
-    max-height: 70vh;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
 
     .form-grid {

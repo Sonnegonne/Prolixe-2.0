@@ -22,7 +22,7 @@
     }
 
     .subtitle {
-      color: #9ca3af;
+      color: rgba(243, 241, 236, 0.58);
       font-size: 0.9rem;
     }
   }
@@ -42,7 +42,7 @@
   /* Style des cartes pour correspondre à .class-card de Settings.scss */
   .card {
     background: var(--bg-dark-secondary);
-    border: 1px solid #333333;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
     padding: 1.5rem;
     transition: all 0.3s ease;
@@ -53,7 +53,7 @@
       font-weight: 600;
       margin-bottom: 1.25rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid #333333;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
   }
 
@@ -63,7 +63,7 @@
 
     label {
       display: block;
-      color: #9ca3af;
+      color: rgba(243, 241, 236, 0.58);
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -74,7 +74,7 @@
       width: 100%;
       padding: 0.75rem;
       background: var(--bg-dark-tertiary); /* Plus sombre pour contraste */
-      border: 1px solid #333333;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 8px;
       color: var(--text-light);
       outline: none;
@@ -103,18 +103,18 @@
       font-weight: 500;
       font-size: 0.875rem;
       transition: all 0.3s ease;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 2px 8px rgba(90, 176, 255, 0.3);
 
       &:hover:not(:disabled) {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        box-shadow: 0 4px 12px rgba(90, 176, 255, 0.4);
       }
     }
 
     .upload-hint {
       margin-top: 0.5rem;
       font-size: 0.75rem;
-      color: #64748b;
+      color: rgba(243, 241, 236, 0.46);
       text-align: center;
     }
   }
@@ -125,7 +125,7 @@
 
     h4 {
       font-size: 0.75rem;
-      color: #64748b;
+      color: rgba(243, 241, 236, 0.46);
       text-transform: uppercase;
       margin-bottom: 0.75rem;
     }
@@ -144,7 +144,7 @@
         background: rgba(255, 255, 255, 0.02);
         border-radius: 6px;
         font-size: 0.85rem;
-        color: #9ca3af;
+        color: rgba(243, 241, 236, 0.58);
 
         &:hover {
           background: rgba(255, 255, 255, 0.06);
@@ -168,7 +168,7 @@
         }
 
         &.status-empty {
-          .dot { background: #4b5563; }
+          .dot { background: rgba(255, 255, 255, 0.16); }
         }
       }
     }
@@ -177,7 +177,7 @@
   /* Tableau style "Settings Main content" */
   .table-responsive {
     border-radius: 8px;
-    border: 1px solid #333333;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     // `overflow: hidden` clipait le tableau au lieu de le laisser défiler :
     // sur téléphone les dernières colonnes devenaient inatteignables.
     overflow-x: auto;
@@ -192,11 +192,11 @@
 
     th {
       background: rgba(255, 255, 255, 0.03);
-      color: #9ca3af;
+      color: rgba(243, 241, 236, 0.58);
       text-align: left;
       padding: 1rem;
       font-weight: 500;
-      border-bottom: 1px solid #333333;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     td {
@@ -206,7 +206,7 @@
     }
 
     tbody tr:hover {
-      background: rgba(59, 130, 246, 0.08);
+      background: rgba(90, 176, 255, 0.08);
       backdrop-filter: blur(4px);
       td { color: var(--text-light); }
     }

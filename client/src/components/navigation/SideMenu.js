@@ -23,14 +23,15 @@ const SideMenu = ({ isMenuOpen, toggleMenu, isCollapsed = false, toggleCollapse,
         }
     });
 
+    // Sigles de deux lettres et couleurs du hub studio-dach (plus d'emojis)
     const menuItems =  [
-        { id: 'dashboard', label: 'Dashboard', icon: '📊', path: '/dashboard' },
-        { id: 'journal', label: 'Journal', icon: '📝', path: '/journal' },
-        { id: 'horaire', label: 'Emploi du temps', icon: '⏰', path: '/horaire' },
-        { id: 'correction', label: 'Correction', icon: '✅', path: '/correction' },
-        { id: 'conseilDeClasse', label: 'Conseil de classe', icon: '👥', path: '/conseilDeClasse' },
-        { id: 'plan', label: 'Plan de classe', icon: '🪑', path: '/plan' },
-        { id: 'settings', label: 'Paramètres', icon: '⚙️', path: '/settings' },
+        { id: 'dashboard', label: 'Dashboard', sigle: 'Db', couleur: 'var(--corail)', path: '/dashboard' },
+        { id: 'journal', label: 'Journal', sigle: 'Jo', couleur: 'var(--turquoise)', path: '/journal' },
+        { id: 'horaire', label: 'Emploi du temps', sigle: 'Ed', couleur: 'var(--ambre)', path: '/horaire' },
+        { id: 'correction', label: 'Correction', sigle: 'Co', couleur: 'var(--rose)', path: '/correction' },
+        { id: 'conseilDeClasse', label: 'Conseil de classe', sigle: 'Cc', couleur: 'var(--bleu)', path: '/conseilDeClasse' },
+        { id: 'plan', label: 'Plan de classe', sigle: 'Pc', couleur: 'var(--turquoise)', path: '/plan' },
+        { id: 'settings', label: 'Paramètres', sigle: 'Pa', couleur: '#c9c4bb', path: '/settings' },
     ];
 
     // Gère le clic sur un élément du menu de navigation
@@ -61,7 +62,7 @@ const SideMenu = ({ isMenuOpen, toggleMenu, isCollapsed = false, toggleCollapse,
         >
             <div className="sidemenu-header">
                 <div className="logo">
-                    <span className="logo-icon">🎓</span>
+                    <span className="logo-icon" aria-hidden="true">Px</span>
                     <span className="logo-text">Prolixe</span>
                 </div>
 
@@ -92,8 +93,9 @@ const SideMenu = ({ isMenuOpen, toggleMenu, isCollapsed = false, toggleCollapse,
                                     className="menu-link"
                                     onClick={handleMenuItemClick}
                                     title={item.label}
+                                    style={{ '--g': item.couleur }}
                                 >
-                                    <span className="menu-icon">{item.icon}</span>
+                                    <span className="menu-icon" aria-hidden="true">{item.sigle}</span>
                                     <span className="menu-label">{item.label}</span>
                                 </NavLink>
                             </li>

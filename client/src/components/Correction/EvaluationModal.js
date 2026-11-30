@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Plus, Save, Copy, ListOrdered, ListChecks } from 'lucide-react';
 import { useJournal } from '../../hooks/useJournal';
 import ClassService from '../../services/ClassService';
@@ -260,7 +261,9 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
 
     if (!isOpen) return null;
 
-    return (
+    // Rendue directement dans <body> : aucun parent (transform, filtre, défilement)
+    // ne peut plus la déplacer ; elle s'ouvre toujours au milieu de l'écran.
+    return createPortal(
         <div className="modal-overlay">
             <div className="modal-container evaluation-modal">
                 <div className="modal-header">
@@ -453,7 +456,8 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 };
 

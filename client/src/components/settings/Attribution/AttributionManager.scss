@@ -5,9 +5,9 @@
   --glass-bg: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: blur(12px);
-  --accent-color: #3b82f6;
-  --danger-color: #ef4444;
-  --duplicate-color: #14b8a6;
+  --accent-color: #5ab0ff;
+  --danger-color: #ff5c72;
+  --duplicate-color: #5fd6bf;
   --text-main: #e2e8f0;
   --text-muted: #94a3b8;
 
@@ -83,7 +83,7 @@
   }
 
   .glass-modal {
-    background: #111827; // Fond sombre profond pour le contraste
+    background: rgba(255, 255, 255, 0.055); // Fond sombre profond pour le contraste
     background-image: linear-gradient(to bottom right, rgba(255,255,255,0.05), transparent);
     border: 1px solid var(--glass-border);
     backdrop-filter: var(--glass-blur);
@@ -128,10 +128,10 @@
 
       &:focus {
         border-color: var(--accent-color);
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        box-shadow: 0 0 0 3px rgba(90, 176, 255, 0.15);
       }
 
-      option { background: #1e293b; }
+      option { background: rgba(255, 255, 255, 0.06); }
     }
   }
 
@@ -222,7 +222,7 @@
 
             &.is-total {
               color: var(--text-main);
-              border-color: rgba(59, 130, 246, 0.35);
+              border-color: rgba(90, 176, 255, 0.35);
             }
           }
         }
@@ -249,7 +249,7 @@
 
         &:hover {
           .year-chevron { color: var(--accent-color); }
-          .year-rule { background: rgba(59, 130, 246, 0.25); }
+          .year-rule { background: rgba(90, 176, 255, 0.25); }
         }
 
         // Le filet ne survit pas à un écran étroit : on le retire et on laisse
@@ -295,12 +295,12 @@
         .hours-pill {
           display: inline-block;
           font-size: 0.75rem;
-          background: rgba(59, 130, 246, 0.1);
+          background: rgba(90, 176, 255, 0.1);
           color: var(--accent-color);
           padding: 0.2rem 0.6rem;
           border-radius: 6px;
           margin-top: 0.4rem;
-          border: 1px solid rgba(59, 130, 246, 0.2);
+          border: 1px solid rgba(90, 176, 255, 0.2);
         }
       }
 
@@ -324,19 +324,19 @@
           &.btn-edit:hover {
             color: var(--accent-color);
             border-color: var(--accent-color);
-            background: rgba(59, 130, 246, 0.05);
+            background: rgba(90, 176, 255, 0.05);
           }
 
           &.btn-duplicate:hover {
             color: var(--duplicate-color);
             border-color: var(--duplicate-color);
-            background: rgba(20, 184, 166, 0.05);
+            background: rgba(95, 214, 191, 0.05);
           }
 
           &.btn-delete:hover {
             color: var(--danger-color);
             border-color: var(--danger-color);
-            background: rgba(239, 68, 68, 0.05);
+            background: rgba(255, 92, 114, 0.05);
           }
         }
       }
