@@ -196,10 +196,11 @@ $radius-xl: 1.25rem;
   }
 
   .daily-journal-slot {
+    // Bord fin et uniforme : la couleur de la matière n'apparaît que par la
+    // pastille devant le titre (plus de barre latérale colorée).
     background: $surface-2;
-    border: 1px solid $border;
-    border-left: 4px solid var(--subject-color, #{$teal});
-    border-radius: $radius-md;
+    border: 1px solid var(--verre-bord);
+    border-radius: var(--rayon);
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -209,8 +210,7 @@ $radius-xl: 1.25rem;
 
     &:hover {
       background: $surface-3;
-      transform: translateX(6px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      border-color: color-mix(in srgb, var(--subject-color, #{$teal}) 55%, transparent);
     }
 
     .course-info-header {
@@ -234,28 +234,45 @@ $radius-xl: 1.25rem;
 
     .course-details {
       .course-title-display {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
         font-size: 1rem;
         font-weight: 700;
         color: $text-primary;
+
+        &::before {
+          content: '';
+          width: 10px;
+          height: 10px;
+          flex-shrink: 0;
+          border-radius: 50%;
+          background: var(--subject-color, #{$teal});
+          box-shadow: 0 0 0 4px color-mix(in srgb, var(--subject-color, #{$teal}) 22%, transparent);
+        }
       }
 
       .course-room-display {
         font-size: 0.8rem;
         color: $text-muted;
-        margin-left: 0.5rem;
+        margin-left: calc(10px + 0.55rem); // aligné sous le titre, après la pastille
       }
     }
 
     &.is-cancelled {
-      border-left-color: $red !important;
-      background: rgba($red, 0.05);
+      border-color: rgba($red, 0.35);
+      background: rgba($red, 0.06);
 
       .course-class-display { text-decoration: line-through; color: $red; }
     }
 
-    &.is-interro {
-      border-left-color: $violet !important;
-      background: rgba($violet, 0.05);
+    .interro-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--on-accent);
     }
 
     @media (max-width: 768px) { padding: 1rem; }

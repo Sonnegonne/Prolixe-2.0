@@ -19,8 +19,13 @@
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
 
-    background: var(--bg-dark-secondary);
-    border-top: 1px solid var(--border-color);
+    // Verre presque opaque : le contenu qui défile dessous ne doit pas gêner
+    // la lecture des onglets.
+    background: rgba(18, 20, 26, 0.9);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border-top: 1px solid var(--verre-bord);
+    box-shadow: 0 -12px 30px -12px rgba(0, 0, 0, 0.6);
     // Encoche / barre d'accueil iOS
     padding-bottom: env(safe-area-inset-bottom, 0px);
 
@@ -40,12 +45,12 @@
       -webkit-tap-highlight-color: transparent;
 
       &.active {
-        color: var(--accent-cyan);
-        background: var(--blue-transparent-sm);
+        color: var(--corail);
+        background: rgba(255, 122, 89, 0.14);
       }
 
       &:focus-visible {
-        outline: 2px solid var(--accent-cyan);
+        outline: 2px solid var(--corail);
         outline-offset: -2px;
       }
     }

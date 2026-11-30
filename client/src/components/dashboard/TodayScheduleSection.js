@@ -96,7 +96,7 @@ const useNowMinutes = () => {
 
 const CourseItem = ({ course, classes, showSchools, onSlotClick, timing }) => {
     const classInfo = classes.find(c => c.id === course.class_id);
-    const borderColor = course.isCancelled ? 'var(--red-danger)' : (course.isExam || course.isHoliday) ? 'var(--accent-orange)' : (course.subject_color || '#ccc');
+    const accent = course.isCancelled ? 'var(--red-danger)' : (course.isExam || course.isHoliday) ? 'var(--accent-orange)' : (course.subject_color || '#ccc');
 
     let preview = { text: null, className: '' };
     const entry = course.journalEntry;
@@ -113,7 +113,7 @@ const CourseItem = ({ course, classes, showSchools, onSlotClick, timing }) => {
     ].filter(Boolean).join(' ');
 
     return (
-        <div className={classNames} style={{ borderColor }} onClick={() => onSlotClick(course)}>
+        <div className={classNames} style={{ '--subject-color': accent }} onClick={() => onSlotClick(course)}>
             {course.isHoliday ? (
                 <div className="cancellation-display holiday-display"><span className="cancellation-icon">🌴</span><p>Vacances</p></div>
             ) : course.isCancelled ? (
@@ -123,6 +123,7 @@ const CourseItem = ({ course, classes, showSchools, onSlotClick, timing }) => {
                     <div className="course-info-header">
                         <span className="course-time-display">{course.time_label}</span>
                         {timing === 'now' && <span className="now-badge">En cours</span>}
+                        {course.isInterro && <span className="interro-badge">Interro</span>}
                         {showSchools && course.school && (
                             <span className="course-school-badge" style={{ backgroundColor: course.school.color }}>
                                 {course.school.short_name || course.school.name}
