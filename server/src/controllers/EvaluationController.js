@@ -1,5 +1,72 @@
 const db = require('../../config/database');
 
+// MySQL refuse un NaN (mysql2 l'injecte tel quel dans la requête) : toute valeur
+// non numérique doit devenir NULL, sinon l'INSERT échoue et la transaction est annulée.
+const toDbNumber = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const n = Number(typeof value === 'string' ? value.replace(',', '.').trim() : value);
+    return Number.isFinite(n) ? n : null;
+};
+
+// Une erreur 500 était renvoyée sans aucune trace : on la journalise toujours
+// (pm2 logs prolixe-v2) et on renvoie au client un message lisible.
+const fail = (res, where, error, status = 500) => {
+    console.error(`❌ EvaluationController.${where} :`, error.code || '', error.message);
+    const message = status === 500
+        ? `Erreur serveur : ${error.sqlMessage || error.message}`
+        : error.message;
+    return res.status(status).json({ success: false, message, error: error.message });
+};
+
+// Les colonnes decimal(5,2) n'acceptent pas plus de 999.99.
+const MAX_DECIMAL = 999.99;
+
+class ValidationError extends Error {}
+
+/**
+ * Nettoie le formulaire d'une évaluation avant d'écrire en base.
+ * Les points vides (champ effacé, « 2,5 » refusé par le navigateur…) valaient ''
+ * et MySQL rejetait toute l'évaluation (decimal NOT NULL) : ils valent désormais 0.
+ */
+const cleanEvaluationInput = (body, { requireClass }) => {
+    const title = String(body.title ?? '').trim().slice(0, 150);
+    if (!title) throw new ValidationError("Le titre de l'évaluation est obligatoire.");
+    if (requireClass && !toDbNumber(body.class_id)) throw new ValidationError('Choisissez une classe.');
+    const evaluation_date = String(body.evaluation_date ?? '').slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(evaluation_date)) throw new ValidationError("La date de l'évaluation est invalide.");
+
+    const criteria = Array.isArray(body.criteria) ? body.criteria.map((c, i) => {
+        const points = toDbNumber(c.max_points) ?? 0;
+        if (points < 0 || points > MAX_DECIMAL) {
+            throw new ValidationError(`Critère n° ${i + 1} : ${points} points n'est pas possible (entre 0 et ${MAX_DECIMAL}).`);
+        }
+        return {
+            id: toDbNumber(c.id),
+            name: String(c.name ?? '').trim(),
+            section_name: String(c.section_name ?? '').trim().slice(0, 100) || 'Général',
+            description: c.description || null,
+            max_points: points,
+        };
+    }) : null;
+
+    let max_score = toDbNumber(body.max_score);
+    if (max_score === null) max_score = 20;
+    if (max_score < 0 || max_score > MAX_DECIMAL) throw new ValidationError(`Le total (${max_score}) dépasse ${MAX_DECIMAL} points.`);
+
+    return {
+        title,
+        evaluation_date,
+        max_score,
+        folder: String(body.folder ?? '').trim().slice(0, 100),
+        class_id: toDbNumber(body.class_id),
+        subject_id: toDbNumber(body.subject_id),
+        journal_id: toDbNumber(body.journal_id),
+        journal_entry_id: toDbNumber(body.journal_entry_id),
+        global_comment: body.global_comment || null,
+        criteria,
+    };
+};
+
 exports.getEvaluations = async (req, res) => {
     const { journalId } = req.query;
     const user_id = req.user.id;
@@ -19,7 +86,7 @@ exports.getEvaluations = async (req, res) => {
 
         res.json({ success: true, data: evaluations });
     } catch (error) {
-        res.status(500).json({ message: "Erreur serveur", error: error.message });
+        fail(res, 'getEvaluations', error);
     }
 };
 
@@ -53,13 +120,14 @@ exports.getEvaluationById = async (req, res) => {
 
         res.json({ success: true, data: { ...evaluation, criteria } });
     } catch (error) {
-        res.status(500).json({ success: false, message: "Erreur serveur" });
+        fail(res, 'getEvaluationById', error);
     }
 };
 
 exports.createEvaluation = async (req, res) => {
-    const { title, class_id, journal_id, subject_id, journal_entry_id, evaluation_date, max_score, global_comment, criteria, folder } = req.body;
-    const user_id = req.user.id;
+    let data;
+    try { data = cleanEvaluationInput(req.body, { requireClass: true }); }
+    catch (error) { return fail(res, 'createEvaluation', error, error instanceof ValidationError ? 400 : 500); }
     const connection = await db.getConnection();
 
     try {
@@ -67,17 +135,17 @@ exports.createEvaluation = async (req, res) => {
         const [result] = await connection.query(
             `INSERT INTO EVALUATIONS (title, class_id, journal_id, subject_id, journal_entry_id, evaluation_date, max_score, global_comment, folder)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-            [title, class_id, journal_id, subject_id, journal_entry_id, evaluation_date, max_score || 20, global_comment, folder]
+            [data.title, data.class_id, data.journal_id, data.subject_id, data.journal_entry_id, data.evaluation_date, data.max_score, data.global_comment, data.folder]
         );
         const evaluationId = result.insertId;
 
-        if (criteria && Array.isArray(criteria)) {
-            for (let i = 0; i < criteria.length; i++) {
-                const c = criteria[i];
+        if (data.criteria) {
+            for (let i = 0; i < data.criteria.length; i++) {
+                const c = data.criteria[i];
                 await connection.query(
                     `INSERT INTO EVALUATION_CRITERIA (evaluation_id, name, section_name, description, max_points, display_order) 
                      VALUES (?, ?, ?, ?, ?, ?)`,
-                    [evaluationId, c.name, c.section_name || 'Général', c.description || null, c.max_points, i]
+                    [evaluationId, c.name, c.section_name, c.description, c.max_points, i]
                 );
             }
         }
@@ -85,45 +153,54 @@ exports.createEvaluation = async (req, res) => {
         res.status(201).json({ success: true, id: evaluationId });
     } catch (error) {
         await connection.rollback();
-        res.status(500).json({ success: false, error: error.message });
+        fail(res, 'createEvaluation', error);
     } finally { connection.release(); }
 };
 
 exports.updateEvaluation = async (req, res) => {
     const { id } = req.params;
-    const { title, evaluation_date, max_score, criteria, folder } = req.body;
     const user_id = req.user.id;
+    let data;
+    try { data = cleanEvaluationInput(req.body, { requireClass: false }); }
+    catch (error) { return fail(res, 'updateEvaluation', error, error instanceof ValidationError ? 400 : 500); }
     const connection = await db.getConnection();
 
     try {
         await connection.beginTransaction();
+        // Seul le propriétaire du journal peut modifier l'évaluation (et ses critères).
+        const [owned] = await connection.query(`
+            SELECT e.id FROM EVALUATIONS e JOIN JOURNALS j ON e.journal_id = j.id
+            WHERE e.id = ? AND j.user_id = ?`, [id, user_id]);
+        if (owned.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({ success: false, message: 'Évaluation introuvable.' });
+        }
         await connection.query(`
-            UPDATE EVALUATIONS e JOIN JOURNALS j ON e.journal_id = j.id
-            SET e.title = ?, e.evaluation_date = ?, e.max_score = ?, e.folder = ?
-            WHERE e.id = ? AND j.user_id = ?
-        `, [title, evaluation_date, max_score, folder, id, user_id]);
+            UPDATE EVALUATIONS SET title = ?, evaluation_date = ?, max_score = ?, folder = ?
+            WHERE id = ?
+        `, [data.title, data.evaluation_date, data.max_score, data.folder, id]);
 
-        if (criteria && Array.isArray(criteria)) {
-            const currentIds = criteria.filter(c => c.id).map(c => c.id);
+        if (data.criteria) {
+            const currentIds = data.criteria.filter(c => c.id).map(c => c.id);
             if (currentIds.length > 0) {
                 await connection.query(`DELETE FROM EVALUATION_CRITERIA WHERE evaluation_id = ? AND id NOT IN (?)`, [id, currentIds]);
             } else {
                 await connection.query(`DELETE FROM EVALUATION_CRITERIA WHERE evaluation_id = ?`, [id]);
             }
 
-            for (let i = 0; i < criteria.length; i++) {
-                const c = criteria[i];
+            for (let i = 0; i < data.criteria.length; i++) {
+                const c = data.criteria[i];
                 if (c.id) {
                     await connection.query(
                         `UPDATE EVALUATION_CRITERIA SET name = ?, section_name = ?, max_points = ?, display_order = ? 
                          WHERE id = ? AND evaluation_id = ?`,
-                        [c.name, c.section_name || 'Général', c.max_points, i, c.id, id]
+                        [c.name, c.section_name, c.max_points, i, c.id, id]
                     );
                 } else {
                     await connection.query(
                         `INSERT INTO EVALUATION_CRITERIA (evaluation_id, name, section_name, max_points, display_order) 
                          VALUES (?, ?, ?, ?, ?)`,
-                        [id, c.name, c.section_name || 'Général', c.max_points, i]
+                        [id, c.name, c.section_name, c.max_points, i]
                     );
                 }
             }
@@ -132,7 +209,7 @@ exports.updateEvaluation = async (req, res) => {
         res.json({ success: true });
     } catch (error) {
         await connection.rollback();
-        res.status(500).json({ success: false, error: error.message });
+        fail(res, 'updateEvaluation', error);
     } finally { connection.release(); }
 };
 
@@ -155,15 +232,7 @@ exports.getEvaluationForGrading = async (req, res) => {
             JOIN EVALUATION_CRITERIA ec ON scg.criterion_id = ec.id WHERE ec.evaluation_id = ?`, [id]);
 
         res.json({ success: true, data: { evaluation, students, criteria, grades, criteriaGrades } });
-    } catch (error) { res.status(500).json({ success: false, error: error.message }); }
-};
-
-// MySQL refuse un NaN (mysql2 l'injecte tel quel dans la requête) : toute valeur
-// non numérique doit devenir NULL, sinon l'INSERT échoue et la transaction est annulée.
-const toDbNumber = (value) => {
-    if (value === null || value === undefined || value === '') return null;
-    const n = Number(value);
-    return Number.isFinite(n) ? n : null;
+    } catch (error) { fail(res, 'getEvaluationForGrading', error); }
 };
 
 exports.saveDetailedGrades = async (req, res) => {
@@ -203,7 +272,7 @@ exports.saveDetailedGrades = async (req, res) => {
         await connection.query(`UPDATE EVALUATIONS SET is_completed = ?, is_corrected = ? WHERE id = ?`, [is_completed, is_corrected, evaluationId]);
         await connection.commit();
         res.json({ success: true });
-    } catch (error) { await connection.rollback(); res.status(500).json({ error: error.message }); }
+    } catch (error) { await connection.rollback(); fail(res, 'saveDetailedGrades', error); }
     finally { connection.release(); }
 };
 
@@ -213,7 +282,7 @@ exports.deleteEvaluation = async (req, res) => {
     try {
         await db.query(`DELETE e FROM EVALUATIONS e JOIN JOURNALS j ON e.journal_id = j.id WHERE e.id = ? AND j.user_id = ?`, [id, user_id]);
         res.json({ success: true });
-    } catch (error) { res.status(500).json({ error: error.message }); }
+    } catch (error) { fail(res, 'deleteEvaluation', error); }
 };
 
 exports.getEvaluationTemplates = async (req, res) => {
@@ -221,5 +290,5 @@ exports.getEvaluationTemplates = async (req, res) => {
     try {
         const [templates] = await db.query(`SELECT e.id, e.title, e.max_score, j.name as journal_name FROM EVALUATIONS e JOIN JOURNALS j ON e.journal_id = j.id WHERE j.user_id = ?`, [user_id]);
         res.json({ success: true, data: templates });
-    } catch (error) { res.status(500).json({ success: false }); }
+    } catch (error) { fail(res, 'getEvaluationTemplates', error); }
 };

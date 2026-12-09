@@ -7,6 +7,7 @@ import EvaluationModal from './EvaluationModal';
 import ConfirmModal from '../ConfirmModal';
 import { useToast } from '../../hooks/useToast';
 import { useJournal } from '../../hooks/useJournal';
+import { apiErrorMessage } from '../../utils/drafts';
 import { Pencil, Copy, FileDown, Trash2 } from 'lucide-react';
 import './CorrectionList.scss';
 
@@ -133,8 +134,12 @@ const CorrectionList = () => {
             }
             await fetchEvaluations();
             setIsModalOpen(false);
+            return { ok: true };
         } catch (err) {
-            showError(err.message || "Erreur lors de la sauvegarde");
+            // La fenêtre reste ouverte et garde un brouillon : rien n'est perdu.
+            const message = apiErrorMessage(err, "L'évaluation n'a pas été enregistrée");
+            showError(message, 8000);
+            return { ok: false, message };
         }
     };
 

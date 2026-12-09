@@ -396,3 +396,8 @@
     .btn-save { @include btn-primary-base; }
   }
 }
+// Message d'échec juste au-dessus des boutons, toujours visible.
+.evaluation-modal .modal-save-error {
+  padding: 0 2rem;
+  .draft-banner { margin: 1rem 0 0; }
+}

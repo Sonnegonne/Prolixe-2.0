@@ -21,6 +21,9 @@ import {
 import SortableCriterion from './SortableCriterion';
 import './EvaluationModal.scss';
 import { useSubjects } from "../../hooks/useSubjects";
+import { useAuth } from '../../hooks/useAuth';
+import { readDraft, writeDraft, clearDraft, formatDraftDate } from '../../utils/drafts';
+import DraftBanner from './DraftBanner';
 
 // Une interro « sans critères » = une liste de critères nommés Q1, Q2, ...
 const QUESTION_NAME = /^Q\d+$/;
@@ -31,8 +34,16 @@ const makeQuestion = (n, points) => ({
     tempId: newTempId(), name: `Q${n}`, section_name: 'Général', max_points: points
 });
 
+// Points d'un critère : '' (champ effacé), '2,5' ou du texte donnaient une erreur 500.
+const parsePoints = (value) => {
+    if (value === null || value === undefined) return NaN;
+    const text = String(value).replace(',', '.').trim();
+    return text === '' ? NaN : Number(text);
+};
+
 const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy }) => {
     const { currentJournal } = useJournal();
+    const { user } = useAuth();
     const [classes, setClasses] = useState([]);
     const { subjects, loadSubjects } = useSubjects();
 
@@ -62,6 +73,14 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
     // 'criteria' = grille détaillée ; 'questions' = juste un nombre de questions + points
     const [mode, setMode] = useState('criteria');
     const [defaultPoints, setDefaultPoints] = useState(2);
+
+    // Brouillon : après un échec d'enregistrement, le formulaire est gardé dans le
+    // navigateur (et tenu à jour) jusqu'à ce qu'un enregistrement réussisse.
+    const draftId = evaluation?.id ? `evaluation-${evaluation.id}` : `nouvelle-${currentJournal?.id ?? 'sans-journal'}`;
+    const [pendingDraft, setPendingDraft] = useState(null);
+    const [draftActive, setDraftActive] = useState(false);
+    const [saveError, setSaveError] = useState('');
+    const [isSaving, setIsSaving] = useState(false);
 
     const sensors = useSensors(
         useSensor(PointerSensor),
@@ -105,7 +124,36 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
             setSelectedTemplateId('');
             setMode('criteria');
         }
+
+        setSaveError('');
+        setDraftActive(false);
+        setPendingDraft(readDraft(user?.id, 'evaluation', draftId));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen, evaluation, evaluationToCopy, currentJournal]);
+
+    // Tant qu'un brouillon est actif, chaque modification y est recopiée.
+    useEffect(() => {
+        if (!isOpen || !draftActive) return;
+        writeDraft(user?.id, 'evaluation', draftId, { formData, mode, title: formData.title });
+    }, [isOpen, draftActive, formData, mode, user, draftId]);
+
+    const restoreDraft = useCallback(() => {
+        if (!pendingDraft?.formData) return;
+        const criteria = (pendingDraft.formData.criteria || []).map(c => ({ ...c, tempId: c.tempId || newTempId() }));
+        const flags = {};
+        criteria.forEach(c => { flags[c.tempId] = false; });
+        setFormData({ ...pendingDraft.formData, criteria });
+        setCustomSectionFlags(flags);
+        setMode(pendingDraft.mode || (looksLikeQuestions(criteria) ? 'questions' : 'criteria'));
+        setPendingDraft(null);
+        setDraftActive(true);
+    }, [pendingDraft]);
+
+    const discardDraft = useCallback(() => {
+        clearDraft(user?.id, 'evaluation', draftId);
+        setPendingDraft(null);
+        setDraftActive(false);
+    }, [user, draftId]);
 
     // Fonction utilitaire pour mapper les critères et remplir le formulaire
     const fillFormFromData = (data, isCopy = false) => {
@@ -249,13 +297,48 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
         }));
     }, [defaultPoints]);
 
-    const handleSave = useCallback(() => {
-        onSave({
+    const handleSave = useCallback(async () => {
+        if (isSaving) return;
+        // Vérifications avant envoi : un message clair plutôt qu'une erreur serveur.
+        const problems = [];
+        if (!(formData.title || '').trim()) problems.push('le titre est vide');
+        if (!evaluation && !formData.class_id) problems.push('aucune classe choisie');
+        if (!evaluation && !formData.subject_id) problems.push('aucune matière choisie');
+        if (!formData.evaluation_date) problems.push('la date est vide');
+        const badPoints = formData.criteria
+            .map((c, i) => ({ i, p: parsePoints(c.max_points) }))
+            .filter(({ p }) => !Number.isFinite(p) || p < 0 || p > 999.99)
+            .map(({ i }) => i + 1);
+        if (badPoints.length > 0) {
+            problems.push(`${badPoints.length > 1 ? 'critères' : 'critère'} n° ${badPoints.join(', ')} : points manquants ou illisibles (mettez 0 pour un bonus, 2.5 pour un demi-point)`);
+        }
+        if (problems.length > 0) {
+            setSaveError(`Pas encore enregistrable : ${problems.join(' ; ')}.`);
+            return;
+        }
+
+        const criteria = formData.criteria.map(c => ({ ...c, max_points: parsePoints(c.max_points) }));
+        setIsSaving(true);
+        setSaveError('');
+        const result = await onSave({
             ...formData,
-            max_score: totalMaxScore, // On ajoute le total calculé ici
+            criteria,
+            max_score: criteria.reduce((sum, c) => sum + c.max_points, 0),
             journal_id: currentJournal.id
         });
-    }, [formData, totalMaxScore, currentJournal, onSave]);
+        setIsSaving(false);
+
+        if (result?.ok === false) {
+            const kept = writeDraft(user?.id, 'evaluation', draftId, { formData, mode, title: formData.title });
+            setDraftActive(kept);
+            setSaveError(`${result.message}${kept
+                ? ' — Rien n’est perdu : vos modifications sont gardées en brouillon sur cet ordinateur. Vous pouvez réessayer maintenant ou plus tard.'
+                : ''}`);
+        } else {
+            clearDraft(user?.id, 'evaluation', draftId);
+            setDraftActive(false);
+        }
+    }, [isSaving, formData, evaluation, currentJournal, onSave, user, draftId, mode]);
 
     const criteriaIds = useMemo(() => formData.criteria.map(c => c.tempId), [formData.criteria]);
 
@@ -272,6 +355,17 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
                 </div>
 
                 <div className="modal-body">
+                    {pendingDraft && (
+                        <DraftBanner
+                            title="Brouillon non enregistré"
+                            actions={[
+                                { label: 'Reprendre le brouillon', primary: true, onClick: restoreDraft },
+                                { label: 'Supprimer', onClick: discardDraft },
+                            ]}
+                        >
+                            {`« ${pendingDraft.title || 'Sans titre'} », gardé le ${formatDraftDate(pendingDraft.savedAt)} après un échec d'enregistrement.`}
+                        </DraftBanner>
+                    )}
                     {/* SECTION TEMPLATE - Uniquement en création */}
                     {!evaluation && !evaluationToCopy && (
                         <div className="template-selector-zone">
@@ -449,10 +543,16 @@ const EvaluationModal = ({ isOpen, onClose, onSave, evaluation, evaluationToCopy
                     )}
                 </div>
 
+                {saveError && (
+                    <div className="modal-save-error">
+                        <DraftBanner tone="error" title="Non enregistré">{saveError}</DraftBanner>
+                    </div>
+                )}
+
                 <div className="modal-footer">
-                    <button className="btn-cancel" onClick={onClose}>Annuler</button>
-                    <button className="btn-save" onClick={handleSave}>
-                        <Save size={18} /> Enregistrer
+                    <button className="btn-cancel" onClick={onClose}>{draftActive ? 'Fermer (brouillon gardé)' : 'Annuler'}</button>
+                    <button className="btn-save" onClick={handleSave} disabled={isSaving}>
+                        <Save size={18} /> {isSaving ? 'Enregistrement…' : (draftActive ? 'Réessayer d’enregistrer' : 'Enregistrer')}
                     </button>
                 </div>
             </div>

@@ -13,6 +13,9 @@ import {
 } from 'lucide-react';
 import { getEvaluationForGrading, saveGrades } from '../../services/EvaluationService';
 import { useToast } from '../../hooks/useToast';
+import { useAuth } from '../../hooks/useAuth';
+import { readDraft, writeDraft, clearDraft, formatDraftDate, apiErrorMessage } from '../../utils/drafts';
+import DraftBanner from './DraftBanner';
 import './CorrectionView.scss';
 
 const CommentDisplay = ({ text }) => {
@@ -53,6 +56,7 @@ const CorrectionView = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
     const { success, error: showError } = useToast();
+    const { user } = useAuth();
 
     const [editingCommentKey, setEditingCommentKey] = useState(null);
     const [absentStudents, setAbsentStudents] = useState(new Set());
@@ -68,6 +72,49 @@ const CorrectionView = () => {
     const markDirty = useCallback((studentId) => {
         dirtyRef.current.set(studentId, (dirtyRef.current.get(studentId) || 0) + 1);
     }, []);
+
+    // --- Brouillon local ---
+    // Tout élève pas encore enregistré sur le serveur est recopié dans le navigateur
+    // (localStorage) : une erreur 500, une coupure réseau ou un onglet fermé ne font
+    // plus rien perdre. Le brouillon se vide élève par élève, à chaque envoi réussi.
+    const [pendingDraft, setPendingDraft] = useState(null); // brouillon trouvé à l'ouverture
+    const pendingDraftRef = useRef(null);
+    pendingDraftRef.current = pendingDraft;
+    const [saveFailure, setSaveFailure] = useState(''); // dernier échec, tant qu'il reste du non-enregistré
+    const [retryToken, setRetryToken] = useState(0);
+    const gradesRef = useRef({});
+    const absentRef = useRef(new Set());
+    gradesRef.current = grades;
+    absentRef.current = absentStudents;
+
+    // Rien n'est écrit (ni effacé) avant que le brouillon existant ait été relu.
+    const draftLoadedRef = useRef(false);
+
+    const persistDraft = useCallback(() => {
+        if (!evaluationId || !draftLoadedRef.current) return;
+        // Un brouillon trouvé à l'ouverture et pas encore repris n'est jamais écrasé :
+        // les nouvelles modifications s'y ajoutent.
+        const older = pendingDraftRef.current?.students || {};
+        if (dirtyRef.current.size === 0 && Object.keys(older).length === 0) {
+            clearDraft(user?.id, 'correction', evaluationId);
+            return;
+        }
+        const g = gradesRef.current;
+        const draftStudents = { ...older };
+        dirtyRef.current.forEach((_, studentId) => {
+            const criteriaGrades = {};
+            Object.entries(g).forEach(([key, value]) => {
+                const [sid, cid] = key.split('-');
+                if (sid === String(studentId) && cid) criteriaGrades[cid] = value;
+            });
+            draftStudents[studentId] = {
+                absent: absentRef.current.has(studentId),
+                globalComment: g[`global-${studentId}`]?.comment ?? '',
+                criteria: criteriaGrades,
+            };
+        });
+        writeDraft(user?.id, 'correction', evaluationId, { students: draftStudents });
+    }, [evaluationId, user]);
 
     const fetchData = useCallback(async () => {
         if (!evaluationId) return;
@@ -97,14 +144,26 @@ const CorrectionView = () => {
             const absentSet = new Set(globalGrades.filter(g => g.is_absent).map(g => g.student_id));
             setGrades(gradesObject);
             setAbsentStudents(absentSet);
+
+            const draft = readDraft(user?.id, 'correction', evaluationId);
+            const known = new Set(students.map(s => String(s.id)));
+            const draftIds = Object.keys(draft?.students || {}).filter(id => known.has(id));
+            const found = draftIds.length > 0 ? { ...draft, studentIds: draftIds } : null;
+            pendingDraftRef.current = found;
+            draftLoadedRef.current = true;
+            setPendingDraft(found);
         } catch (err) {
             showError('Impossible de charger la grille de correction.');
         } finally {
             setIsLoading(false);
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [evaluationId, showError]);
 
     useEffect(() => { fetchData(); }, [fetchData]);
+
+    // Chaque modification d'un élève non enregistré met le brouillon à jour.
+    useEffect(() => { persistDraft(); }, [grades, absentStudents, persistDraft]);
 
     const groupedCriteria = useMemo(() => {
         const groups = {};
@@ -193,6 +252,8 @@ const CorrectionView = () => {
                 pending.forEach(([studentId, version]) => {
                     if (dirtyRef.current.get(studentId) === version) dirtyRef.current.delete(studentId);
                 });
+                persistDraft();
+                if (dirtyRef.current.size === 0) setSaveFailure('');
                 return true;
             } catch (err) {
                 const names = pending
@@ -200,7 +261,10 @@ const CorrectionView = () => {
                     .filter(Boolean)
                     .map(s => `${s.firstname} ${s.lastname}`)
                     .join(', ');
-                showError(`Échec de l'enregistrement (${names}). Nouvel essai au prochain changement d'élève.`);
+                persistDraft();
+                const reason = apiErrorMessage(err, "Échec de l'enregistrement");
+                setSaveFailure(`${names} : ${reason}`);
+                showError(`Non enregistré (${names}) — gardé en brouillon sur cet ordinateur. ${reason}`, 10000);
                 return false;
             } finally {
                 setIsSaving(false);
@@ -209,7 +273,7 @@ const CorrectionView = () => {
         const next = saveQueueRef.current.then(run);
         saveQueueRef.current = next.catch(() => false);
         return next;
-    }, [prepareStudentPayload, evaluationId, students, showError]);
+    }, [prepareStudentPayload, evaluationId, students, showError, persistDraft]);
 
     // Tout changement d'élève (Suivant, menu déroulant, liste de la classe)
     // enregistre l'élève qu'on quitte, sans attendre la réponse du serveur.
@@ -256,10 +320,57 @@ const CorrectionView = () => {
             versions.forEach((version, studentId) => {
                 if (dirtyRef.current.get(studentId) === version) dirtyRef.current.delete(studentId);
             });
+            persistDraft();
+            if (dirtyRef.current.size === 0) setSaveFailure('');
             success('Classe sauvegardée');
         } catch (err) {
-            showError('Erreur lors de la sauvegarde de la classe.');
+            persistDraft();
+            const reason = apiErrorMessage(err, 'Erreur lors de la sauvegarde de la classe');
+            setSaveFailure(reason);
+            showError(`Classe non enregistrée — les modifications restent en brouillon sur cet ordinateur. ${reason}`, 10000);
         }
+    };
+
+    // Reprendre le brouillon trouvé à l'ouverture : on le replace dans la grille,
+    // les élèves concernés redeviennent « à enregistrer », puis on réessaie.
+    const restoreDraft = () => {
+        if (!pendingDraft) return;
+        const criterionIds = new Set(criteria.map(c => String(c.id)));
+        const nextGrades = { ...grades };
+        const nextAbsent = new Set(absentStudents);
+        pendingDraft.studentIds.forEach(idText => {
+            const studentId = Number(idText);
+            if (dirtyRef.current.has(studentId)) return; // modifié depuis : la saisie récente l'emporte
+            const d = pendingDraft.students[idText];
+            if (d.absent) nextAbsent.add(studentId); else nextAbsent.delete(studentId);
+            nextGrades[`global-${studentId}`] = { comment: d.globalComment || '' };
+            Object.entries(d.criteria || {}).forEach(([cid, value]) => {
+                if (criterionIds.has(cid)) nextGrades[`${studentId}-${cid}`] = { score: value?.score ?? null, comment: value?.comment || '' };
+            });
+            markDirty(studentId);
+        });
+        setGrades(nextGrades);
+        setAbsentStudents(nextAbsent);
+        setPendingDraft(null);
+        setRetryToken(t => t + 1);
+    };
+
+    const discardDraft = () => {
+        clearDraft(user?.id, 'correction', evaluationId);
+        pendingDraftRef.current = null;
+        setPendingDraft(null);
+        persistDraft(); // garde ce qui a été saisi depuis l'ouverture et pas encore enregistré
+    };
+
+    // Après une reprise, l'envoi part une fois la grille remise à jour.
+    useEffect(() => {
+        if (retryToken === 0) return;
+        savePendingRef.current().then(ok => { if (ok) success('Brouillon enregistré !'); });
+    }, [retryToken, success]);
+
+    const retryNow = async () => {
+        if (dirtyRef.current.size === 0) return handleSaveAll(); // l'échec venait de « Sauvegarder tout »
+        if (await savePending()) success('Enregistré !');
     };
 
     const handleGradeChange = (studentId, criterionId, value, maxPoints) => {
@@ -309,6 +420,32 @@ const CorrectionView = () => {
                     <Save size={18} /> Sauvegarder tout
                 </button>
             </div>
+
+            {pendingDraft && (
+                <DraftBanner
+                    title={`Brouillon non enregistré : ${pendingDraft.studentIds.length} élève${pendingDraft.studentIds.length > 1 ? 's' : ''}`}
+                    actions={[
+                        { label: 'Reprendre et enregistrer', primary: true, onClick: restoreDraft },
+                        { label: 'Supprimer le brouillon', onClick: discardDraft },
+                    ]}
+                >
+                    {`${pendingDraft.studentIds
+                        .map(id => students.find(s => String(s.id) === id))
+                        .filter(Boolean)
+                        .map(s => `${s.firstname} ${s.lastname}`)
+                        .join(', ')} — gardé sur cet ordinateur le ${formatDraftDate(pendingDraft.savedAt)}. Les notes affichées en dessous sont celles du serveur tant que vous ne reprenez pas le brouillon.`}
+                </DraftBanner>
+            )}
+
+            {saveFailure && (
+                <DraftBanner
+                    tone="error"
+                    title="Pas encore enregistré sur le serveur"
+                    actions={[{ label: isSaving ? 'Envoi…' : 'Réessayer maintenant', primary: true, onClick: retryNow, disabled: isSaving }]}
+                >
+                    {`${saveFailure}. Rien n'est perdu : c'est gardé en brouillon sur cet ordinateur, même si vous fermez la page.`}
+                </DraftBanner>
+            )}
 
             <div className="correction-layout">
                 <div className="student-correction-panel">
