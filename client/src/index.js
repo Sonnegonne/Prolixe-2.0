@@ -9,6 +9,10 @@ import { JournalProvider } from './hooks/useJournal';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { installerStylesDonnees } from './utils/stylesDonnees';
+
+// Avant le premier rendu : les data-* de style sont convertis dès leur arrivée dans la page.
+installerStylesDonnees();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

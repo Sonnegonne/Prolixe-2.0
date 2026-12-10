@@ -132,7 +132,7 @@ const Settings = () => {
                                             key={tab.id}
                                             className={`settings-tab ${activeTab === tab.id ? 'active' : ''}`}
                                             onClick={() => handleTabChange(tab.id)}
-                                            style={{ '--g': tab.couleur }}
+                                            data-g={tab.couleur}
                                         >
                                             <span className="tab-icon" aria-hidden="true">{tab.sigle}</span>
                                             <span className="tab-label">{tab.label}</span>

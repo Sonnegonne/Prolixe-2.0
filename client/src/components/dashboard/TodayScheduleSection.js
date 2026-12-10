@@ -113,7 +113,7 @@ const CourseItem = ({ course, classes, showSchools, onSlotClick, timing }) => {
     ].filter(Boolean).join(' ');
 
     return (
-        <div className={classNames} style={{ '--subject-color': accent }} onClick={() => onSlotClick(course)}>
+        <div className={classNames} data-subject-color={accent} onClick={() => onSlotClick(course)}>
             {course.isHoliday ? (
                 <div className="cancellation-display holiday-display"><span className="cancellation-icon">🌴</span><p>Vacances</p></div>
             ) : course.isCancelled ? (
@@ -125,7 +125,7 @@ const CourseItem = ({ course, classes, showSchools, onSlotClick, timing }) => {
                         {timing === 'now' && <span className="now-badge">En cours</span>}
                         {course.isInterro && <span className="interro-badge">Interro</span>}
                         {showSchools && course.school && (
-                            <span className="course-school-badge" style={{ backgroundColor: course.school.color }}>
+                            <span className="course-school-badge" data-fond={course.school.color}>
                                 {course.school.short_name || course.school.name}
                             </span>
                         )}
@@ -163,7 +163,7 @@ const AppointmentItem = ({ note, showSchools, timing }) => {
                     {label && <span className="appointment-category">{label}</span>}
                     {timing === 'now' && <span className="now-badge">Maintenant</span>}
                     {showSchools && note.school_name && (
-                        <span className="course-school-badge" style={{ backgroundColor: note.school_color }}>
+                        <span className="course-school-badge" data-fond={note.school_color}>
                             {note.school_short_name || note.school_name}
                         </span>
                     )}

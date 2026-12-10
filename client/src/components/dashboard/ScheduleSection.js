@@ -68,7 +68,7 @@ const ScheduleSection = () => {
                             <div
                                 key={item.key}
                                 className={`schedule-item ${item.isCancelled ? 'is-cancelled' : ''}`}
-                                style={{ borderLeftColor: item.isCancelled ? 'var(--red-danger)' : itemColor }}
+                                data-bord-gauche={item.isCancelled ? 'var(--red-danger)' : itemColor}
                             >
                                 {item.isCancelled ? (
                                     <>

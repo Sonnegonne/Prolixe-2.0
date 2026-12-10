@@ -105,7 +105,7 @@ const SchoolManager = () => {
                     <div
                         key={school.id}
                         className={`school-card${school.id === currentSchoolId ? ' current' : ''}${isActive(school) ? '' : ' inactive'}`}
-                        style={{ '--school-color': school.color }}
+                        data-school-color={school.color}
                     >
                         <span className="school-badge">{school.short_name || school.name.slice(0, 2).toUpperCase()}</span>
                         <div className="school-info">
@@ -186,7 +186,7 @@ const SchoolManager = () => {
                                             key={color}
                                             type="button"
                                             className={`color-dot${form.color === color ? ' selected' : ''}`}
-                                            style={{ backgroundColor: color }}
+                                            data-fond={color}
                                             onClick={() => setForm({ ...form, color })}
                                             aria-label={`Couleur ${color}`}
                                         />

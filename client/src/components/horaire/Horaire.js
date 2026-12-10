@@ -29,26 +29,19 @@ const ALL_DAYS = [
 ];
 
 // Couleurs dérivées de la matière, partagées par les deux vues.
-const courseVars = (assignment) => {
-    const c = assignment?.color || assignment?.subject_color || '#0d9488';
-    return {
-        '--course-color': c,
-        '--course-bg': `${c}15`,
-        '--course-bg-hover': `${c}25`,
-        '--course-glow': `${c}40`,
-    };
-};
+// (data-course-color : la couleur et ses teintes sont posées par utils/stylesDonnees.js)
+const courseColor = (assignment) => assignment?.color || assignment?.subject_color || '#0d9488';
 
 // Carte d'un cours, commune aux deux modes. La pastille d'école n'apparaît
 // que dans la vue combinée : ailleurs, le contexte suffit à savoir où l'on est.
 // L'heure exacte n'est rappelée que si la ligne regroupe plusieurs découpages
 // (deux écoles décalées de quelques minutes) : sinon la colonne suffit.
 const CourseCard = ({ course, school, showTime = false, compact = false }) => (
-    <div className="assignment-card" style={courseVars(course)}>
+    <div className="assignment-card" data-course-color={courseColor(course)}>
         {(school || showTime) && (
             <div className="course-tags">
                 {school && (
-                    <span className="course-school" style={{ '--school-color': school.color }}>
+                    <span className="course-school" data-school-color={school.color}>
                         {school.short_name || school.name}
                     </span>
                 )}
@@ -215,9 +208,7 @@ const Horaire = () => {
         }
     }, [activeDays, selectedDayId]);
 
-    const gridStyle = {
-        gridTemplateColumns: `64px repeat(${activeDays.length}, minmax(140px, 1fr))`
-    };
+    const gridColumns = `64px repeat(${activeDays.length}, minmax(140px, 1fr))`;
 
     // Cours d'une case (jour × bande) : 0, 1, ou plusieurs si deux écoles
     // ont cours en même temps.
@@ -308,7 +299,7 @@ const Horaire = () => {
                             role="tab"
                             aria-selected={String(scope) === String(school.id)}
                             className={`scope-tab${String(scope) === String(school.id) ? ' active' : ''}`}
-                            style={{ '--school-color': school.color }}
+                            data-school-color={school.color}
                             onClick={() => setScope(String(school.id))}
                         >
                             <span className="scope-dot" aria-hidden="true" />
@@ -351,7 +342,7 @@ const Horaire = () => {
                             <div
                                 key={row.key}
                                 className={`day-row${courses.length > 0 ? ' has-course' : ' is-free'}`}
-                                style={courses.length > 0 ? courseVars(courses[0]) : undefined}
+                                data-course-color={courses.length > 0 ? courseColor(courses[0]) : undefined}
                             >
                                 <span className="day-row-time">
                                     {formatMinutes(row.start)}–{formatMinutes(row.end)}
@@ -364,7 +355,7 @@ const Horaire = () => {
                                                 {(isCombined || row.libelles.length > 1) && (
                                                     <div className="course-tags">
                                                         {isCombined && (
-                                                            <span className="course-school" style={{ '--school-color': course.school.color }}>
+                                                            <span className="course-school" data-school-color={course.school.color}>
                                                                 {course.school.short_name || course.school.name}
                                                             </span>
                                                         )}
@@ -391,7 +382,7 @@ const Horaire = () => {
             ) : (
                 <div className="horaire-grid-card">
                     <div className="grid-responsive-wrapper">
-                        <div className="horaire-grid" style={gridStyle}>
+                        <div className="horaire-grid" data-grille={gridColumns}>
                             <div className="grid-header-cell corner"><Clock size={18} /></div>
                             {activeDays.map(day => (
                                 <div key={day.id} className="grid-header-cell day-header">

@@ -103,12 +103,12 @@ const Journal = () => {
                         l'etiquette dit lequel est ouvert. */}
                     {isCombined ? (
                         sources.map(({ journalId: id, school }) => school && (
-                            <span key={id} className="journal-school-tag" style={{ backgroundColor: school.color }}>
+                            <span key={id} className="journal-school-tag" data-fond={school.color}>
                                 {school.short_name || school.name}
                             </span>
                         ))
                     ) : hasMultipleSchools && currentJournal?.school_name && (
-                        <span className="journal-school-tag" style={{ backgroundColor: currentJournal.school_color }}>
+                        <span className="journal-school-tag" data-fond={currentJournal.school_color}>
                             {currentJournal.school_name}
                         </span>
                     )}
@@ -1200,7 +1200,7 @@ const JournalView = ({ sources, isArchived }) => {
             <div
                 key={slot.slot_id || slot.id}
                 className={`journal-slot ${cardStatusClass}`}
-                style={{ '--subject-color': subjectColor }}
+                data-subject-color={subjectColor}
                 onClick={() => handleOpenModal(slot, day)}
             >
                 <div className="slot-meta">
@@ -1208,12 +1208,12 @@ const JournalView = ({ sources, isArchived }) => {
                     {slot.time_label}
                     {isInterroSlot && !isCancelled && <span className="interro-badge">Interro</span>}
                     {isCombined && slot.school && (
-                        <span className="slot-school" style={{ '--school-color': slot.school.color }}>
+                        <span className="slot-school" data-school-color={slot.school.color}>
                             {slot.school.short_name || slot.school.name}
                         </span>
                     )}
                 </span>
-                    <span className="slot-badge" style={{ backgroundColor: `${subjectColor}15`, color: subjectColor }}>
+                    <span className="slot-badge" data-badge-couleur={subjectColor}>
                     {slot.class_name || '—'}
                 </span>
                 </div>
@@ -1424,12 +1424,11 @@ const JournalView = ({ sources, isArchived }) => {
                             {/* Status with Reset Button */}
                             <div className="form-group">
                                 <label>Statut du cours</label>
-                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                                    <select
+                                <div className="u-d-flex u-gap-8px u-ai-center">
+                                    <select className="u-fx-1"
                                         value={courseStatus}
                                         onChange={handleStatusChange}
                                         disabled={isArchived}
-                                        style={{ flex: 1 }}
                                     >
                                         <option value="given">Cours donné</option>
                                         <option value="cancelled">Cours annulé</option>
@@ -1473,8 +1472,8 @@ const JournalView = ({ sources, isArchived }) => {
                             {courseStatus === 'given' && (
                                 <>
                                     <div className="form-group">
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.45rem' }}>
-                                            <label style={{ margin: 0 }}>Travail effectué</label>
+                                        <div className="u-d-flex u-jc-space-between u-ai-center u-mb-0_45rem">
+                                            <label className="u-m-0px">Travail effectué</label>
 
                                             {/* BOUTON VALIDER LE PRÉVU */}
                                             {journalForm.planned_work && !journalForm.actual_work.replace('[INTERRO]', '').trim() && (

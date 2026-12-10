@@ -127,7 +127,7 @@ const JournalManager = () => {
                     </div>
                     <div className="meta-row">
                         {hasMultipleSchools && journal.school_name && (
-                            <span className="journal-school" style={{ backgroundColor: journal.school_color }}>
+                            <span className="journal-school" data-fond={journal.school_color}>
                                 {journal.school_short_name || journal.school_name}
                             </span>
                         )}

@@ -28,15 +28,7 @@ export const ToastProvider = ({ children }) => {
         <ToastContext.Provider value={value}>
             {children}
             {/* Conteneur pour afficher les toasts au-dessus de l'application */}
-            <div className="toast-container-wrapper" style={{
-                position: 'fixed',
-                top: '20px',
-                right: '20px',
-                zIndex: 9999,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '10px'
-            }}>
+            <div className="toast-container-wrapper u-pos-fixed u-top-20px u-right-20px u-z-9999 u-d-flex u-fd-column u-gap-10px">
                 {toasts.map((toast) => (
                     <Toast
                         key={toast.id}

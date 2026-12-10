@@ -185,7 +185,7 @@ const ScheduleImportModal = ({ journalId, sets, selectedSet, subjects, classes, 
         return (
             <div className="map-row" key={entry.raw}>
                 <div className="map-source">
-                    {!isClass && <span className="swatch" style={{ background: colorFor(entry.raw) }} />}
+                    {!isClass && <span className="swatch" data-arriere-plan={colorFor(entry.raw)} />}
                     <strong>{entry.raw}</strong>
                     <span className={`chip ${badge.tone}`}>{badge.text}</span>
                 </div>
@@ -307,7 +307,7 @@ const ScheduleImportModal = ({ journalId, sets, selectedSet, subjects, classes, 
                                                     const slot = gridPreview.byKey.get(`${d}-${lib}`);
                                                     if (!slot) return <td key={d} className="empty" />;
                                                     return (
-                                                        <td key={d} className="filled" style={{ '--slot-color': colorFor(slot.subject) }}>
+                                                        <td key={d} className="filled" data-slot-color={colorFor(slot.subject)}>
                                                             <strong>{slot.subject}</strong>
                                                             <span>{slot.className}</span>
                                                             {slot.room && <small>{slot.room}</small>}

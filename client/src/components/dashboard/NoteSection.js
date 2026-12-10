@@ -113,9 +113,9 @@ const NotesSection = ({ onChange }) => {
             <div className="notes-widget">
                 <div className="notes-list-container">
                     {loading ? (
-                        <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Chargement...</p>
+                        <p className="u-c-94a3b8 u-fs-0_9rem">Chargement...</p>
                     ) : notes.length === 0 ? (
-                        <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Aucune note pour ce journal.</p>
+                        <p className="u-c-94a3b8 u-fs-0_9rem">Aucune note pour ce journal.</p>
                     ) : (
                         sortedNotes.map(note => (
                             <Note

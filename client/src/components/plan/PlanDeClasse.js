@@ -702,7 +702,7 @@ const PlanDeClasse = () => {
                 </button>
             </div>
 
-            <div className="block-grid" style={{ gridTemplateColumns: `repeat(${block.cols}, auto)` }}>
+            <div className="block-grid" data-grille={`repeat(${block.cols}, auto)`}>
                 {seatOrder(block, plan.rot).map(index => renderSeat(block, bi, index))}
             </div>
         </div>
@@ -856,17 +856,14 @@ const PlanDeClasse = () => {
                         <section className="room-card" ref={roomCardRef}>
                             <div
                                 className="room-fit"
-                                style={sideHidden && fit
-                                    ? { width: fit.w * fit.scale, height: fit.h * fit.scale }
-                                    : undefined}
+                                data-largeur-px={sideHidden && fit ? fit.w * fit.scale : undefined}
+                                data-hauteur-px={sideHidden && fit ? fit.h * fit.scale : undefined}
                             >
                             <div
                                 ref={roomRef}
                                 className={`plan-room${plan.rot ? ' rotated' : ''}`}
-                                style={{
-                                    '--print-zoom': printZoom(plan),
-                                    ...(sideHidden && fit ? { '--fit-scale': fit.scale } : {}),
-                                }}
+                                data-print-zoom={printZoom(plan)}
+                                data-fit-scale={sideHidden && fit ? fit.scale : undefined}
                             >
                                 <div className="room-blocks">
                                     {plan.blocks.map((block, bi) => renderBlock(block, bi))}

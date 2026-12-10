@@ -31,7 +31,7 @@ const SchoolSwitcher = ({ collapsed = false }) => {
                 aria-expanded={isOpen}
                 aria-label={`École : ${currentSchool.name}`}
                 title={collapsed ? currentSchool.name : undefined}
-                style={{ '--school-color': currentSchool.color }}
+                data-school-color={currentSchool.color}
             >
                 <span className="school-dot" aria-hidden="true">
                     {currentSchool.short_name ? currentSchool.short_name.slice(0, 2) : <School size={14} />}
@@ -53,7 +53,7 @@ const SchoolSwitcher = ({ collapsed = false }) => {
                                 aria-selected={school.id === currentSchool.id}
                                 className={`school-option${school.id === currentSchool.id ? ' selected' : ''}`}
                                 onClick={() => handleSelect(school)}
-                                style={{ '--school-color': school.color }}
+                                data-school-color={school.color}
                             >
                                 <span className="school-dot" aria-hidden="true">
                                     {school.short_name ? school.short_name.slice(0, 2) : '•'}

@@ -93,7 +93,7 @@ const SideMenu = ({ isMenuOpen, toggleMenu, isCollapsed = false, toggleCollapse,
                                     className="menu-link"
                                     onClick={handleMenuItemClick}
                                     title={item.label}
-                                    style={{ '--g': item.couleur }}
+                                    data-g={item.couleur}
                                 >
                                     <span className="menu-icon" aria-hidden="true">{item.sigle}</span>
                                     <span className="menu-label">{item.label}</span>

@@ -126,7 +126,7 @@ const SubjectManager = () => {
                             <thead>
                             <tr>
                                 <th>Matière</th>
-                                <th style={{ width: '100px' }}>Actions</th>
+                                <th className="u-w-100px">Actions</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -135,7 +135,7 @@ const SubjectManager = () => {
                                     <td>
                                         {editingId === subject.id ? (
                                             <div className="edit-mode-content">
-                                                <div className="color-picker-mini" style={{ '--selected-color': editColor }}>
+                                                <div className="color-picker-mini" data-selected-color={editColor}>
                                                     <input type="color" value={editColor} onChange={(e) => setEditColor(e.target.value)} />
                                                 </div>
                                                 <input
@@ -150,14 +150,14 @@ const SubjectManager = () => {
                                                 />
                                             </div>
                                         ) : (
-                                            <div style={{ display: 'flex', alignItems: 'center' }}>
-                                                <span className="color-dot" style={{ backgroundColor: subject.color_code }}></span>
+                                            <div className="u-d-flex u-ai-center">
+                                                <span className="color-dot" data-fond={subject.color_code}></span>
                                                 {subject.name}
                                             </div>
                                         )}
                                     </td>
                                     <td>
-                                        <div style={{ display: 'flex', gap: '8px' }}>
+                                        <div className="u-d-flex u-gap-8px">
                                             {editingId === subject.id ? (
                                                 <>
                                                     <button onClick={() => handleUpdate(subject.id)} className="action-btn save"><Check size={16} /></button>

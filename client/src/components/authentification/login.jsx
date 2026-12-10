@@ -79,7 +79,7 @@ const Login = () => {
                     {!forgotPasswordMode && (
                         <>
                             <div className="form-group">
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <div className="u-d-flex u-jc-space-between u-ai-center">
                                     <label htmlFor="password">Mot de passe</label>
                                 </div>
                                 <input
@@ -93,9 +93,8 @@ const Login = () => {
                                 />
 
                                 <span
-                                    className="forgot-link"
+                                    className="forgot-link u-fs-0_85rem u-c-accent-blue u-cur-pointer u-mb-0_5rem"
                                     onClick={() => setForgotPasswordMode(true)}
-                                    style={{ fontSize: '0.85rem', color: 'var(--accent-blue)', cursor: 'pointer', marginBottom: '0.5rem', alignItems:'right'}}
                                 >
                                         Oublié ?
                                 </span>
@@ -127,18 +126,17 @@ const Login = () => {
                     {forgotPasswordMode && (
                         <button
                             type="button"
-                            className="btn-link"
+                            className="btn-link u-bg-none u-b-none u-c-text-muted u-cur-pointer u-mt-1rem"
                             onClick={() => setForgotPasswordMode(false)}
-                            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', marginTop: '1rem' }}
                         >
                             Retour à la connexion
                         </button>
                     )}
                 </form>
 
-                <div className="login-footer" style={{ marginTop: '2rem' }}>
+                <div className="login-footer u-mt-2rem">
                     <p>
-                        Pas encore de compte ? <Link to="../register" style={{ color: 'var(--accent-blue)', fontWeight: '600' }}>S'inscrire</Link>
+                        Pas encore de compte ? <Link className="u-c-accent-blue u-fw-600" to="../register">S'inscrire</Link>
                     </p>
                 </div>
             </div>

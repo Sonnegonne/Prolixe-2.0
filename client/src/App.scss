@@ -453,3 +453,6 @@ option, optgroup {
   .fond { display: none; }
   html, body { background: #fff; }
 }
+
+// Utilitaires (anciens style={{…}} fixes), en dernier.
+@import 'utilitaires';

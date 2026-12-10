@@ -35,7 +35,7 @@ const JournalPicker = () => {
                         <h2>Journaux Archivés (Lecture seule)</h2>
                         <div className="archived-list">
                             {archived.map(journal => (
-                                <div key={journal.id} style={{ display: 'flex', gap: '1rem' }}>
+                                <div className="u-d-flex u-gap-1rem" key={journal.id}>
                                     <button className="journal-button" onClick={() => selectJournal(journal)}>
                                         {journal.name} <span>({journal.school_year})</span>
                                     </button>

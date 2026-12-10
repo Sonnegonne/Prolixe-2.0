@@ -22,12 +22,8 @@ const SortableCriterion = memo(({
         isDragging
     } = useSortable({ id });
 
-    const style = {
-        transform: CSS.Transform.toString(transform),
-        transition,
-        opacity: isDragging ? 0.5 : 1,
-        zIndex: isDragging ? 100 : 1,
-    };
+    // Position pendant le glisser-déposer : posée par utils/stylesDonnees.js (data-transform…).
+    const transformCss = CSS.Transform.toString(transform);
 
     const handleNameChange = useCallback((e) => onUpdate(index, 'name', e.target.value), [index, onUpdate]);
     const handlePointsChange = useCallback((e) => onUpdate(index, 'max_points', e.target.value), [index, onUpdate]);
@@ -40,7 +36,9 @@ const SortableCriterion = memo(({
     }, [id, index, onUpdate, setCustomSection]);
 
     return (
-        <div ref={setNodeRef} style={style} className="sortable-criterion-item">
+        <div ref={setNodeRef} className="sortable-criterion-item"
+            data-transform={transformCss || undefined} data-transition={transition || undefined}
+            data-opacite={isDragging ? 0.5 : 1} data-z={isDragging ? 100 : 1}>
             <div className="drag-handle" {...attributes} {...listeners}>
                 <GripVertical size={18} />
             </div>

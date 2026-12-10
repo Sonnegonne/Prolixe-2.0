@@ -392,7 +392,7 @@ const ScheduleCreator = () => {
                                     const cellColor = getGradatedColor(cell.subject_id, cell.class_id);
                                     const hasContent = cell.subject_id || cell.class_id || cell.room;
                                     return (
-                                        <td key={`${d.id}-${h.id}`} className="grid-cell" style={{ '--subject-color': cellColor }}>
+                                        <td key={`${d.id}-${h.id}`} className="grid-cell" data-subject-color={cellColor}>
                                             <div className="cell-content">
                                                 {hasContent && (
                                                     <button className="btn-clear-slot" onClick={() => clearCell(d.id, h.id)} title="Supprimer ce cours" aria-label="Supprimer ce cours">
